@@ -1,0 +1,16 @@
+# Fecha as portas do Fleetbase: containers escutam só em 127.0.0.1 e o
+# Caddy (80/443) é a única entrada pública. MySQL não publica porta.
+# Uso: docker compose -f docker-compose.yml -f docker-compose.override.yml \
+#        -f docker-compose.proxy.yml up -d
+services:
+  database:
+    ports: !override []
+  console:
+    ports: !override
+      - "127.0.0.1:4200:4200"
+  httpd:
+    ports: !override
+      - "127.0.0.1:8000:80"
+  socket:
+    ports: !override
+      - "127.0.0.1:38000:8000"

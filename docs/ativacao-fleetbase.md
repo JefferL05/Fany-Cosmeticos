@@ -10,7 +10,17 @@ Regra de ouro: **banco primeiro, frontend depois**. Se a Vercel publica a
 `main` automaticamente, mergear o PR antes da migração quebra o checkout
 (colunas de endereço ainda não existem no banco).
 
-## Decisão: Fleetbase Cloud primeiro, self-hosted depois (se o volume pedir)
+## Decisão atualizada: Fleetbase grátis na Oracle (18/12/2026)
+
+Jefferson escolheu a rota gratuita: Fleetbase self-hosted numa VM ARM
+Always Free da Oracle Cloud (2 OCPUs / 12 GB), com DuckDNS + Caddy para
+HTTPS. Roteiro e scripts em `deploy/oracle-fleetbase/`. Nesse caminho,
+`FLEETBASE_API_URL=https://api.<subdominio>.duckdns.org` e não há trial
+nem mensalidade; os riscos são capacidade gratuita, recolhimento de VM
+ociosa e manutenção própria (backup/atualização). A análise Cloud vs
+self-hosted abaixo fica como registro e plano B.
+
+## Análise anterior: Fleetbase Cloud primeiro, self-hosted depois
 
 Decidido em 18/12/2026, pelo estágio atual da loja (produtos, preços e
 frete ainda demonstrativos, pagamento em sandbox, nenhuma venda real):
