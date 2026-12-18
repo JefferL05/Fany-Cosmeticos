@@ -10,6 +10,34 @@ Regra de ouro: **banco primeiro, frontend depois**. Se a Vercel publica a
 `main` automaticamente, mergear o PR antes da migração quebra o checkout
 (colunas de endereço ainda não existem no banco).
 
+## Decisão: Fleetbase Cloud primeiro, self-hosted depois (se o volume pedir)
+
+Decidido em 18/12/2026, pelo estágio atual da loja (produtos, preços e
+frete ainda demonstrativos, pagamento em sandbox, nenhuma venda real):
+
+1. **Agora: nenhum dos dois pagos.** A integração fica desligada enquanto a
+   loja não tiver produtos/preços reais e pagamento de produção. Gastar com
+   logística antes de validar venda inverte a ordem.
+2. **Validação: Fleetbase Cloud no trial de 7 dias**, iniciado só quando
+   migração, segredos e compra sandbox estiverem prontos para testar tudo
+   dentro da janela do trial (não queimar o trial antes). Sem servidor,
+   sem Docker, sem manutenção — o objetivo aqui é provar o fluxo ponta a
+   ponta, não operar infraestrutura.
+3. **Produção inicial: Cloud mensal** (referência em dez/2026: US$ 29/mês +
+   US$ 5 por motorista e US$ 5 por veículo; 1 motorista + 1 veículo =
+   US$ 39/mês, pedidos ilimitados). Só assinar quando houver venda real
+   recorrente que pague a conta.
+4. **Self-hosted vira o ideal quando** a conta do Cloud passar
+   consistentemente do custo de um servidor (VPS com 4 GB+ de RAM para o
+   Docker) somado ao tempo de manutenção/backup/atualização — na prática,
+   com vários motoristas/veículos ou exigência de controle total dos dados.
+   A integração não muda: é só trocar `FLEETBASE_API_URL` e as chaves.
+
+Motivo em uma frase: no estágio atual, o risco do projeto é não vender —
+não é custo de servidor; Cloud elimina o trabalho de infraestrutura da
+validação, e self-hosted fica como otimização de custo para quando houver
+volume que a justifique.
+
 ## O que só o Jefferson fornece
 
 - [ ] Endereço de coleta: nome, rua + número, bairro, cidade, UF, CEP, telefone
