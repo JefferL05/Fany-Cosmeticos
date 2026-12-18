@@ -6,6 +6,7 @@ Loja Next.js/React/TypeScript integrada a um projeto Supabase exclusivo. Hospeda
 
 Consulte [configuração da loja](docs/configuracao-loja.md) para os dados comerciais pendentes, os segredos dos provedores e a validação de lançamento. Nesta versão, o checkout retorna **somente links sandbox** e o webhook rejeita pagamentos em modo de produção. A hospedagem definitiva será tratada depois da configuração funcional.
 
+- Logística Fleetbase (Fleet-Ops) integrada e desligada por padrão: endereço completo no checkout, entrega criada só após pagamento confirmado e status da entrega em "Meus pedidos". Veja [Fleetbase na Fany](docs/fleetbase.md) para arquitetura, segredos e ordem de ativação (migração do banco antes do frontend).
 - Recuperação de senha e histórico dos últimos 50 pedidos da conta.
 - Frete incluído no total enviado ao Mercado Pago; notificações exigem assinatura válida, pedido, moeda e valor correspondentes.
 - E-mails verificam o usuário proprietário ou serviço interno; confirmação de pagamento exige pedido pago.
