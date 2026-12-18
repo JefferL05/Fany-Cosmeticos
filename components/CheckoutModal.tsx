@@ -13,7 +13,10 @@ export function CheckoutModal({ open, items, onClose, onSuccess }: { open: boole
   const [payment, setPayment] = useState("pix");
   const [done, setDone] = useState(false);
   const [cep, setCep] = useState("");
-  const [address, setAddress] = useState<{ uf: string; city: string; street: string } | null>(null);
+  const [address, setAddress] = useState<{ uf: string; city: string; street: string; neighborhood: string } | null>(null);
+  const [street, setStreet] = useState("");
+  const [neighborhood, setNeighborhood] = useState("");
+  const [city, setCity] = useState("");
   const [cepStatus, setCepStatus] = useState("");
   const [checkoutUrl, setCheckoutUrl] = useState("");
   const [zonePrice, setZonePrice] = useState<number | null>(null);
@@ -33,7 +36,8 @@ export function CheckoutModal({ open, items, onClose, onSuccess }: { open: boole
     const found = await lookupCep(digits);
     if (revision !== cepRevision.current) return;
     if (!found) { setCepStatus("Não foi possível localizar esse CEP. Confira e tente novamente."); return; }
-    setAddress(found); setCepStatus(`${found.street ? found.street + ", " : ""}${found.city} - ${found.uf}`);
+    setAddress(found); setStreet(found.street); setNeighborhood(found.neighborhood); setCity(found.city);
+    setCepStatus(`${found.street ? found.street + ", " : ""}${found.city} - ${found.uf}`);
     // Public reference table: safe to read for a display estimate; the server still recomputes the authoritative total on insert.
     const { data } = await supabase.from("shipping_zones").select("price").eq("uf", found.uf).single();
     if (revision !== cepRevision.current) return;
@@ -48,9 +52,20 @@ export function CheckoutModal({ open, items, onClose, onSuccess }: { open: boole
     try {
       const { data: { user } } = await supabase.auth.getUser();
       if (!user) { setError("Sua sessão expirou. Entre novamente."); return; }
+      const phone = String(form.get("phone") ?? "").replace(/\D/g, "");
+      if (phone.length < 10 || phone.length > 13) { setError("Informe um telefone válido com DDD para a entrega."); return; }
       const { data, error: saveError } = await supabase.from("orders").insert({
         id: requestId, user_id: user.id, customer_name: form.get("name"),
         payment_method: payment, shipping_uf: address.uf,
+        // Complete dropoff address for the Fleetbase delivery order; freight
+        // pricing still happens server-side from shipping_uf.
+        customer_phone: phone,
+        shipping_cep: cep.replace(/\D/g, ""),
+        shipping_street: street.trim(),
+        shipping_number: String(form.get("number") ?? "").trim(),
+        shipping_complement: String(form.get("complement") ?? "").trim() || null,
+        shipping_neighborhood: neighborhood.trim() || null,
+        shipping_city: city.trim(),
         requested_items: items.map(i => ({ id: i.product.id, quantity: i.quantity })),
       }).select("id,total").single();
       let confirmedOrderId: string | undefined = data?.id;
@@ -89,11 +104,17 @@ export function CheckoutModal({ open, items, onClose, onSuccess }: { open: boole
             <form onSubmit={submit}>
               <span className="eyebrow">Checkout seguro · demonstração</span><h2>Quase lá</h2>
               <div className="form-grid">
-                <label>Nome completo<input name="name" required minLength={2} maxLength={120} placeholder="Seu nome" /></label>
+                <label>Nome completo<input name="name" required minLength={2} maxLength={120} placeholder="Seu nome" autoComplete="name" /></label>
+                <label>Telefone (WhatsApp)<input name="phone" required type="tel" inputMode="tel" autoComplete="tel" maxLength={16} placeholder="(67) 99999-9999" /></label>
                 <label>CEP<input name="cep" required inputMode="numeric" autoComplete="postal-code" maxLength={9} placeholder="00000-000" value={cep} onChange={e => { ++cepRevision.current; setCep(e.target.value); setAddress(null); setZonePrice(null); setCepStatus(""); }} onBlur={() => void onCepBlur()} /></label>
+                <label>Rua<input name="street" required minLength={2} maxLength={200} placeholder="Rua, avenida…" autoComplete="street-address" value={street} onChange={e => setStreet(e.target.value)} /></label>
+                <label>Número<input name="number" required maxLength={20} placeholder="123" /></label>
+                <label>Complemento<input name="complement" maxLength={100} placeholder="Apto, bloco (opcional)" /></label>
+                <label>Bairro<input name="neighborhood" maxLength={100} placeholder="Bairro" value={neighborhood} onChange={e => setNeighborhood(e.target.value)} /></label>
+                <label>Cidade<input name="city" required minLength={2} maxLength={100} placeholder="Cidade" autoComplete="address-level2" value={city} onChange={e => setCity(e.target.value)} /></label>
               </div>
               <p role="status">{cepStatus}</p>
-              <p>Pedido de teste vinculado à sua conta. Frete é calculado pelo estado do CEP; pagamento depende das integrações configuradas.</p>
+              <p>Pedido de teste vinculado à sua conta. Frete é calculado pelo estado do CEP; o endereço completo é usado para a entrega (Fleetbase) após a confirmação do pagamento.</p>
               <h3>Forma de pagamento</h3>
               <div className="payment-options">
                 {[["pix", "PIX", "5% de desconto"], ["card", "Cartão", "até 6x sem juros"], ["boleto", "Boleto", "vence em 2 dias"]].map(([id, title, subtitle]) => (

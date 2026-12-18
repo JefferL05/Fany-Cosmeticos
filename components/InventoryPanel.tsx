@@ -3,8 +3,10 @@ import { useEffect, useState } from "react";
 import type { Product } from "@/lib/types";
 import { loadProducts } from "@/lib/catalog";
 import { supabase } from "@/lib/supabase";
+import { buildShipdayCsv, hasShipdayAddress, isValidTrackingUrl, shipdayOrderSummary } from "@/lib/shipday";
 
-type Order = { id: string; customer_name: string; total: number; created_at: string; status: string };
+type Order = { id: string; customer_name: string; customer_phone: string | null; total: number; created_at: string; status: string; payment_status: string; delivery_status: string; delivery_provider: string | null; tracking_url: string | null; shipping_street: string | null; shipping_number: string | null; shipping_complement: string | null; shipping_neighborhood: string | null; shipping_city: string | null; shipping_uf: string | null; shipping_cep: string | null; items: { name: string; quantity: number }[] };
+const deliveryLabels: Record<string, string> = { not_created: "Não criada", created: "Criada no Shipday", dispatched: "Saiu para entrega", delivered: "Entregue", cancelled: "Cancelada", failed: "Falha" };
 export function InventoryPanel({ open, onClose }: { open: boolean; onClose: () => void }) {
   const [products, setProducts] = useState<Product[]>([]);
   const [orders, setOrders] = useState<Order[]>([]);
@@ -15,13 +17,38 @@ export function InventoryPanel({ open, onClose }: { open: boolean; onClose: () =
     setBusy(true);
     try {
       setProducts(await loadProducts());
-      const { data, error } = await supabase.from("orders").select("id,customer_name,total,created_at,status").order("created_at", { ascending: false }).limit(50);
+      const { data, error } = await supabase.from("orders").select("id,customer_name,customer_phone,total,created_at,status,payment_status,delivery_status,delivery_provider,tracking_url,shipping_street,shipping_number,shipping_complement,shipping_neighborhood,shipping_city,shipping_uf,shipping_cep,items").order("created_at", { ascending: false }).limit(50);
       if (error) throw error;
       setOrders(data || []);
     } catch { setMessage("Não foi possível carregar o painel. Confira sua sessão e tente novamente."); }
     finally { setBusy(false); }
   }
   useEffect(() => { void refresh(); }, []);
+
+  const shipdayQueue = orders.filter(o => o.payment_status === "paid" && ["not_created", "failed"].includes(o.delivery_status) && hasShipdayAddress(o));
+  function exportShipdayCsv() {
+    if (!shipdayQueue.length) { setMessage("Nenhum pedido pago aguardando envio ao Shipday."); return; }
+    const blob = new Blob(["\ufeff" + buildShipdayCsv(shipdayQueue)], { type: "text/csv;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url; a.download = `shipday-pedidos-${new Date().toISOString().slice(0, 10)}.csv`; a.click();
+    URL.revokeObjectURL(url);
+    setMessage(`${shipdayQueue.length} pedido(s) exportado(s). Envie o CSV no Shipday (Orders > upload) e cole o link de rastreio de cada um aqui.`);
+  }
+  async function saveDelivery(e: React.FormEvent<HTMLFormElement>, order: Order) {
+    e.preventDefault(); setMessage(""); setBusy(true);
+    const form = new FormData(e.currentTarget);
+    const trackingUrl = String(form.get("tracking_url") || "").trim();
+    const deliveryStatus = String(form.get("delivery_status") || order.delivery_status);
+    if (trackingUrl && !isValidTrackingUrl(trackingUrl)) { setMessage("Link de rastreio inválido: cole o link https do Shipday."); setBusy(false); return; }
+    const { data, error } = await supabase.from("orders").update({
+      delivery_provider: "shipday",
+      tracking_url: trackingUrl || null,
+      delivery_status: trackingUrl && deliveryStatus === "not_created" ? "created" : deliveryStatus,
+    }).eq("id", order.id).select("id");
+    if (error || !data?.length) { setMessage("Não foi possível salvar a entrega. Confira sua permissão de administrador."); setBusy(false); return; }
+    setMessage("Entrega atualizada."); await refresh();
+  }
   async function createProduct(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault(); setMessage(""); setBusy(true);
     const form = new FormData(e.currentTarget);
@@ -79,6 +106,9 @@ export function InventoryPanel({ open, onClose }: { open: boolean; onClose: () =
       </section>
       <section className="inventory-card"><div className="inventory-title"><h2>Estoque</h2><input value={query} onChange={e => setQuery(e.target.value)} placeholder="Buscar SKU ou produto" aria-label="Buscar no estoque"/><button disabled={busy} onClick={() => void refresh()}>Atualizar</button></div>
       <div className="table-wrap"><table><thead><tr><th>Produto</th><th>SKU</th><th>Físico</th><th>Reservado</th><th>Disponível</th><th>Ajustar estoque físico</th></tr></thead><tbody>{filtered.map(p => <tr key={p.id}><td>{p.name}</td><td>{p.sku}</td><td>{p.stock}</td><td>{p.reserved}</td><td>{p.stock-p.reserved}</td><td><form className="stock-form" onSubmit={e => void updateStock(e,p)}><input key={`${p.id}-${p.stock}`} name="stock" type="number" min={p.reserved} max={1000000} step="1" defaultValue={p.stock} aria-label={`Estoque de ${p.name}`} required/><button disabled={busy}>Salvar</button></form></td></tr>)}</tbody></table></div></section>
+      <section className="inventory-card"><div className="inventory-title"><h2>Entregas (Shipday grátis)</h2><button disabled={busy || !shipdayQueue.length} onClick={exportShipdayCsv}>Exportar CSV p/ Shipday ({shipdayQueue.length})</button></div>
+      <p>Pedidos pagos com endereço completo entram na fila. Exporte o CSV, envie no Shipday, cole o link de rastreio e atualize o status — o cliente acompanha em Meus pedidos.</p>
+      {orders.filter(o => o.payment_status === "paid").length ? <div className="table-wrap"><table><thead><tr><th>Pedido</th><th>Cliente</th><th>Entrega</th><th>Link de rastreio + status</th></tr></thead><tbody>{orders.filter(o => o.payment_status === "paid").map(o => <tr key={o.id}><td>{o.id.slice(0, 8)}</td><td>{o.customer_name}{hasShipdayAddress(o) ? "" : " (endereço incompleto)"}</td><td>{deliveryLabels[o.delivery_status] ?? o.delivery_status}</td><td><form className="stock-form" onSubmit={e => void saveDelivery(e, o)}><input name="tracking_url" type="url" placeholder="https://… link do Shipday" defaultValue={o.tracking_url ?? ""} aria-label={`Link de rastreio do pedido ${o.id.slice(0, 8)}`} /><select name="delivery_status" defaultValue={o.delivery_status} aria-label="Status da entrega">{Object.entries(deliveryLabels).map(([value, label]) => <option key={value} value={value}>{label}</option>)}</select><button disabled={busy}>Salvar</button><button type="button" onClick={() => { void navigator.clipboard?.writeText(shipdayOrderSummary(o)); setMessage("Resumo do pedido copiado."); }}>Copiar resumo</button></form></td></tr>)}</tbody></table></div> : <p>Nenhum pedido pago ainda.</p>}</section>
       <section className="inventory-card"><h2>Últimos pedidos de teste</h2><p>Não houve cobrança nem reserva de estoque.</p>{orders.length ? <div className="table-wrap"><table><thead><tr><th>Pedido</th><th>Cliente</th><th>Estimativa</th><th>Data</th></tr></thead><tbody>{orders.map(o => <tr key={o.id}><td>{o.id}</td><td>{o.customer_name}</td><td>{new Intl.NumberFormat("pt-BR", { style:"currency", currency:"BRL" }).format(o.total)}</td><td>{new Date(o.created_at).toLocaleString("pt-BR")}</td></tr>)}</tbody></table></div> : <p>Nenhum pedido registrado.</p>}</section>
     </main></div>;
 }
