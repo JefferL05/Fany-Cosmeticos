@@ -19,7 +19,7 @@ test('vitrine tem os 3 coreanos do lote com preços previstos', () => {
     // Vitrine não carrega campos de venda (estoque, pix, parcelas).
     assert.equal('stock' in product, false);
     assert.equal('pixPrice' in product, false);
-    assert.match(product.image, /^https:\/\/.+\.jpe?g$/);
+    assert.match(product.image, /^https:\/\/.+\.jpe?g(\?.*)?$/);
   }
 });
 

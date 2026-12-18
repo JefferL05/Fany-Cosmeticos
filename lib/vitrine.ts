@@ -7,9 +7,7 @@
 // Nada foi apagado: a flag só oculta/desativa o fluxo de compra na interface.
 export const SHOWCASE_MODE = true;
 
-// Conta ainda não criada (verificação de 18/12/2026: nenhum perfil encontrado
-// em @fanycosmeticos2026; @fany.cosmeticos é de outra pessoa). Placeholder até
-// Jefferson criar a conta no app e confirmar o @ definitivo.
+// Conta criada por Jefferson em 18/12/2026 e confirmada por ele.
 export const INSTAGRAM_HANDLE = "@fanycosmeticos2026";
 export const INSTAGRAM_URL = "https://www.instagram.com/fanycosmeticos2026";
 
@@ -39,7 +37,7 @@ export const showcaseProducts: ShowcaseProduct[] = [
     description:
       "Protetor solar facial de textura leve, pensado para o uso diário e para fechar a rotina da manhã sem pesar na pele.",
     color: "cream",
-    image: "https://static-sg.zacdn.com/p/beauty-of-joseon-5492-3883714-1.jpg",
+    image: "https://ie.beautyofjoseon.com/cdn/shop/files/09_0805_Relief_sun_EU_UK_f73e0d53-3f10-4939-b886-734f50e4d51c.jpg?v=1787222768&width=2200",
   },
   {
     id: "cosrx-snail-96",
