@@ -66,6 +66,8 @@ funcionando como antes.
 
 ## Como ligar (nesta ordem)
 
+Roteiro operacional completo, com conferências e rollback: [docs/ativacao-fleetbase.md](ativacao-fleetbase.md). Resumo abaixo.
+
 1. **Banco primeiro.** Aplique a migração nova no projeto Supabase
    **antes** de publicar o frontend novo (o checkout passa a gravar as
    colunas novas). Atenção ao histórico de migrações divergente descrito em

@@ -1,0 +1,18 @@
+# Supabase project configuration (Fany Cosméticos).
+# Only the Edge Function JWT settings are pinned here; everything else keeps
+# the platform defaults. Webhook receivers must accept calls without a
+# Supabase JWT — authenticity comes from each provider's signature check
+# inside the function (Mercado Pago x-signature, Fleetbase
+# X-Fleetbase-Signature).
+project_id = "ylcoubtyvfnoqmwkkmcn"
+
+[functions.mercadopago-webhook]
+verify_jwt = false
+
+[functions.fleetbase-webhook]
+verify_jwt = false
+
+# Internal only: called with the service-role token after payment is
+# confirmed, and the function additionally requires that exact token.
+[functions.fleetbase-sync-order]
+verify_jwt = true
