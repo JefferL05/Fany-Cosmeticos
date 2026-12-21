@@ -388,3 +388,35 @@ button:disabled { opacity: .55; cursor: not-allowed; }
   .cover-photos { max-width: 380px; }
   .star-a { left: 8%; top: 8%; }
 }
+
+/* Abas por categoria e destaque capilar da vitrine. */
+.category-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 340px)); gap: 16px; margin: 6px 0 38px; }
+.category-card { display: grid; justify-items: start; gap: 2px; padding: 16px; border: 1px solid var(--line); border-radius: 22px; background: #fff; cursor: pointer; text-align: left; transition: border-color .2s, box-shadow .2s, transform .2s; }
+.category-card img { width: 100%; height: 120px; object-fit: contain; border-radius: 14px; background: var(--rose-50); margin-bottom: 10px; }
+.category-card strong { font-family: var(--serif); font-size: 24px; font-weight: 600; }
+.category-card span { color: var(--muted); font-size: 12.5px; }
+.category-card.active { border-color: var(--rose-500); box-shadow: 0 16px 36px rgba(158,96,113,.18); transform: translateY(-2px); }
+.hair-feature { display: grid; grid-template-columns: minmax(0, 460px) 1fr; gap: clamp(22px, 4vw, 56px); align-items: start; margin-bottom: 52px; padding: clamp(20px, 3.5vw, 40px); border-radius: 30px; background: linear-gradient(150deg, #fff6f1, #fbe9ee 60%, #f6dde4); border: 1px solid var(--line); }
+.hair-feature-photo { position: relative; background: #fff; border-radius: 24px; overflow: hidden; }
+.hair-feature-photo img { display: block; width: 100%; aspect-ratio: 1; object-fit: contain; }
+.hair-seals { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+.hair-seals span { padding: 6px 12px; border-radius: 999px; background: #fff; border: 1px solid var(--rose-200); color: var(--rose-600); font-size: 11.5px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; }
+.hair-feature-copy h3 { margin: 6px 0 10px; font-family: var(--serif); font-size: clamp(32px, 4.4vw, 46px); line-height: 1.02; font-weight: 600; }
+.hair-feature-copy h3 small { font-size: .5em; color: var(--muted); }
+.hair-feature-copy > p { color: var(--muted); line-height: 1.7; max-width: 560px; }
+.hair-feature-copy h4 { margin: 22px 0 10px; font-size: 13px; letter-spacing: .1em; text-transform: uppercase; color: var(--rose-600); }
+.hair-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.hair-chips span { padding: 8px 14px; border-radius: 999px; background: rgba(255,255,255,.75); border: 1px solid var(--line); font-size: 13px; font-weight: 600; }
+.hair-points { margin: 0; padding-left: 18px; color: var(--muted); line-height: 1.9; }
+.hair-cta { margin-top: 24px; max-width: 340px; }
+.hair-faq { margin-top: 28px; border-top: 1px solid var(--line); }
+.hair-faq details { border-bottom: 1px solid var(--line); padding: 14px 2px; }
+.hair-faq summary { cursor: pointer; font-weight: 700; font-size: 14.5px; }
+.hair-faq p { color: var(--muted); line-height: 1.7; margin: 10px 0 2px; }
+@media (max-width: 780px) {
+  .category-cards { grid-template-columns: 1fr 1fr; gap: 10px; }
+  .category-card { padding: 12px; }
+  .category-card img { height: 92px; }
+  .category-card strong { font-size: 20px; }
+  .hair-feature { grid-template-columns: 1fr; }
+}
