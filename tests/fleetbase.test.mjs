@@ -25,7 +25,7 @@ const order = {
   shipping: '24.90',
   payment_method: 'pix',
 };
-const pickup = { name: 'Fany Cosméticos', street1: 'Av. Brasil, 1000', city: 'Ponta Porã', province: 'MS', postal_code: '79950000' };
+const pickup = { name: 'Veluna', street1: 'Av. Brasil, 1000', city: 'Ponta Porã', province: 'MS', postal_code: '79950000' };
 
 test('complete address is required before a delivery can be created', () => {
   assert.equal(hasCompleteDeliveryAddress(order), true);
@@ -38,7 +38,7 @@ test('complete address is required before a delivery can be created', () => {
 test('order maps to a Fleetbase payload with internal_id deduplication', () => {
   const payload = buildFleetbaseOrder(order, pickup);
   assert.equal(payload.internal_id, order.id);
-  assert.equal(payload.payload.pickup.name, 'Fany Cosméticos');
+  assert.equal(payload.payload.pickup.name, 'Veluna');
   assert.equal(payload.payload.pickup.country, 'BR');
   assert.equal(payload.payload.dropoff.name, 'Maria Silva');
   assert.equal(payload.payload.dropoff.street1, 'Rua das Flores, 123');

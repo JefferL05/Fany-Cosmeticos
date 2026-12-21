@@ -1,4 +1,4 @@
-# Fleetbase na Fany Cosméticos — logística e entrega
+# Fleetbase na Veluna — logística e entrega
 
 Integração do [Fleetbase](https://github.com/fleetbase/fleetbase) (módulo
 Fleet-Ops) como backend de logística da loja, sem trocar a vitrine nem o
@@ -6,7 +6,7 @@ banco atual.
 
 ## Por que assim (e não substituir a loja)
 
-A Fany já tem vitrine Next.js, catálogo/pedidos no Supabase, checkout e
+A Veluna já tem vitrine Next.js, catálogo/pedidos no Supabase, checkout e
 pagamento sandbox do Mercado Pago. O que falta é a operação de entrega:
 despacho, motorista, rastreamento e prova de entrega. É exatamente o
 Fleet-Ops. Substituir a loja inteira pelo módulo Storefront do Fleetbase
@@ -17,14 +17,14 @@ primeiro produto.
 Arquitetura da fase 1:
 
 ```
-Cliente compra na Fany (Next.js + Supabase)
+Cliente compra na Veluna (Next.js + Supabase)
         │  pedido com endereço completo de entrega
         ▼
 Mercado Pago confirma pagamento (webhook, sandbox)
         │  payment_status = paid
         ▼
 fleetbase-sync-order (Edge Function, interna)
-        │  POST /v1/orders  (internal_id = id do pedido Fany)
+        │  POST /v1/orders  (internal_id = id do pedido Veluna)
         ▼
 Fleetbase Fleet-Ops ── despacho, motorista (Navigator), rastreamento
         │  webhooks order.created/dispatched/completed/cancelled
@@ -81,7 +81,7 @@ Roteiro operacional completo, com conferências e rollback: [docs/ativacao-fleet
 
    ```sh
    supabase secrets set FLEETBASE_API_KEY=flb_test_...
-   supabase secrets set FLEETBASE_PICKUP_NAME="Fany Cosméticos"
+   supabase secrets set FLEETBASE_PICKUP_NAME="Veluna"
    supabase secrets set FLEETBASE_PICKUP_STREET="Rua ..., número"
    supabase secrets set FLEETBASE_PICKUP_CITY="..."
    supabase secrets set FLEETBASE_PICKUP_UF=MS

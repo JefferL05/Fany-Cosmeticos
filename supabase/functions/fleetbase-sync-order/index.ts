@@ -1,4 +1,4 @@
-// Creates the Fleetbase Fleet-Ops delivery order for a paid Fany order.
+// Creates the Fleetbase Fleet-Ops delivery order for a paid Veluna order.
 //
 // Internal only: called by the Mercado Pago webhook after payment is
 // confirmed (service-role token), never by the browser, so a customer cannot
@@ -9,7 +9,7 @@
 //   FLEETBASE_API_KEY        test key (flb_test_...) first, live key later
 //   FLEETBASE_API_URL        optional; default https://api.fleetbase.io
 //                            (self-hosted: the API origin, e.g. https://api.seudominio.com)
-//   FLEETBASE_PICKUP_NAME    dispatch origin, e.g. "Fany Cosméticos"
+//   FLEETBASE_PICKUP_NAME    dispatch origin, e.g. "Veluna"
 //   FLEETBASE_PICKUP_STREET  origin street + number
 //   FLEETBASE_PICKUP_CITY    origin city
 //   FLEETBASE_PICKUP_UF / FLEETBASE_PICKUP_CEP / FLEETBASE_PICKUP_PHONE (optional)

@@ -6,8 +6,8 @@ import { adminClient, corsHeaders, jsonResponse } from "../_shared/admin-client.
 import { escapeHtml } from "../_shared/commerce.ts";
 
 const SUBJECTS: Record<string, string> = {
-  order_received: "Recebemos seu pedido de teste — Fany Cosméticos",
-  payment_confirmed: "Pagamento confirmado — Fany Cosméticos",
+  order_received: "Recebemos seu pedido de teste · Veluna",
+  payment_confirmed: "Pagamento confirmado · Veluna",
 };
 
 Deno.serve(async (req) => {
@@ -52,8 +52,8 @@ Deno.serve(async (req) => {
   const money = new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL" }).format(order.total);
   const name = escapeHtml(order.customer_name);
   const html = template === "payment_confirmed"
-    ? `<p>Olá, ${name}!</p><p>Seu pagamento do pedido <strong>${order.id}</strong> (${money}) foi confirmado.</p>`
-    : `<p>Olá, ${name}!</p><p>Recebemos seu pedido <strong>${order.id}</strong> no valor de ${money}. Ambiente de demonstração: nenhuma cobrança foi realizada ainda.</p>`;
+    ? `<p>Olá, ${name}!</p><p>Seu pagamento do pedido <strong>${order.id}</strong> (${money}) foi confirmado.</p><p>Veluna. Cuidar de você, de verdade, em cada detalhe.</p>`
+    : `<p>Olá, ${name}!</p><p>Recebemos seu pedido <strong>${order.id}</strong> no valor de ${money}. Ambiente de demonstração: nenhuma cobrança foi realizada ainda.</p><p>Veluna. Cuidar de você, de verdade, em cada detalhe.</p>`;
 
   const resendResponse = await fetch("https://api.resend.com/emails", {
     method: "POST",

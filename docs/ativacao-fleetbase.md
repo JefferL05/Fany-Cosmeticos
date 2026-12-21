@@ -1,4 +1,4 @@
-# Ativação completa — Fleetbase na Fany Cosméticos
+# Ativação completa — Fleetbase na Veluna
 
 Roteiro na ordem segura. Contexto e arquitetura em
 [docs/fleetbase.md](fleetbase.md). Estado em 18/12/2026: código no
@@ -108,7 +108,7 @@ Caminho recomendado enquanto o histórico estiver divergente (não usar
    ```sh
    node scripts/fleetbase-smoke.mjs            # dry-run, não envia nada
    FLEETBASE_API_KEY=flb_test_... \
-   FLEETBASE_PICKUP_NAME="Fany Cosméticos" \
+   FLEETBASE_PICKUP_NAME="Veluna" \
    FLEETBASE_PICKUP_STREET="Rua ..., número" \
    FLEETBASE_PICKUP_CITY="..." FLEETBASE_PICKUP_UF=MS \
    FLEETBASE_PICKUP_CEP=00000000 \
@@ -124,7 +124,7 @@ Com a CLI logada (segredos colados por você, nunca por chat):
 
 ```sh
 supabase secrets set FLEETBASE_API_KEY=flb_test_...
-supabase secrets set FLEETBASE_PICKUP_NAME="Fany Cosméticos"
+supabase secrets set FLEETBASE_PICKUP_NAME="Veluna"
 supabase secrets set FLEETBASE_PICKUP_STREET="Rua ..., número"
 supabase secrets set FLEETBASE_PICKUP_CITY="..."
 supabase secrets set FLEETBASE_PICKUP_UF=MS

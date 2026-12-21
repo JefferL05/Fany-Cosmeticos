@@ -7,9 +7,10 @@
 // Nada foi apagado: a flag só oculta/desativa o fluxo de compra na interface.
 export const SHOWCASE_MODE = true;
 
-// Conta criada por Jefferson em 18/12/2026 e confirmada por ele.
-export const INSTAGRAM_HANDLE = "@fanycosmeticos2026";
-export const INSTAGRAM_URL = "https://www.instagram.com/fanycosmeticos2026";
+// Rebranding para Veluna aprovado em 20/12/2026. Jefferson troca o usuário
+// no app do Instagram; até lá, o link pode ficar temporariamente sem resolver.
+export const INSTAGRAM_HANDLE = "@velunacosmeticos";
+export const INSTAGRAM_URL = "https://www.instagram.com/velunacosmeticos";
 
 export type ShowcaseProduct = {
   id: string;

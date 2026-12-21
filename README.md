@@ -1,4 +1,6 @@
-# Fany Cosméticos
+# Veluna
+
+Cuidar de você, de verdade, em cada detalhe. Rebranding aprovado em 20/12/2026: a marca visível é Veluna. O repositório GitHub e a URL do Vercel mantêm o nome antigo por decisão de Jefferson, sem renomear nesta etapa.
 
 Loja Next.js/React/TypeScript integrada a um projeto Supabase exclusivo. Hospedagem atual: Sites; exportação estática também compatível com Vercel.
 
@@ -6,7 +8,7 @@ Loja Next.js/React/TypeScript integrada a um projeto Supabase exclusivo. Hospeda
 
 Consulte [configuração da loja](docs/configuracao-loja.md) para os dados comerciais pendentes, os segredos dos provedores e a validação de lançamento. Nesta versão, o checkout retorna **somente links sandbox** e o webhook rejeita pagamentos em modo de produção. A hospedagem definitiva será tratada depois da configuração funcional.
 
-- Logística Fleetbase (Fleet-Ops) integrada e desligada por padrão: endereço completo no checkout, entrega criada só após pagamento confirmado e status da entrega em "Meus pedidos". Veja [Fleetbase na Fany](docs/fleetbase.md) para arquitetura, segredos e ordem de ativação (migração do banco antes do frontend).
+- Logística Fleetbase (Fleet-Ops) integrada e desligada por padrão: endereço completo no checkout, entrega criada só após pagamento confirmado e status da entrega em "Meus pedidos". Veja [Fleetbase na Veluna](docs/fleetbase.md) para arquitetura, segredos e ordem de ativação (migração do banco antes do frontend).
 - Recuperação de senha e histórico dos últimos 50 pedidos da conta.
 - Frete incluído no total enviado ao Mercado Pago; notificações exigem assinatura válida, pedido, moeda e valor correspondentes.
 - E-mails verificam o usuário proprietário ou serviço interno; confirmação de pagamento exige pedido pago.
@@ -43,7 +45,7 @@ Projeto Supabase: `ylcoubtyvfnoqmwkkmcn`, região São Paulo. Nenhuma tabela de 
 
 - Migrações: `supabase/migrations/20260920134549_store_foundation.sql` e `supabase/migrations/20260921090000_commerce_integrations.sql` (frete por estado, status de pagamento e catálogo administrável).
 - Seed explicitamente demonstrativo: `supabase/seed.sql` (não substitui dados existentes).
-- Correção da marca em catálogos existentes: `supabase/migrations/20261014200000_correct_brand_name.sql`. Aplicar com `supabase db push` no projeto vinculado para atualizar a marca para **Fany Lab**.
+- Marca própria em catálogos existentes: `supabase/migrations/20261220210000_veluna_brand.sql` atualiza a marca para **Veluna** (a migração anterior, `20261014200000_correct_brand_name.sql`, fica como histórico e não deve ser editada). Aplicar com `supabase db push` no projeto vinculado quando for mexer no banco.
 - Testes transacionais: `supabase/tests/access_and_orders.sql`. Executar apenas no ambiente demonstrativo contendo os nove produtos originais. As fixtures são revertidas com ROLLBACK.
 - Funções privilegiadas ficam no schema privado e só são executadas por triggers; validam o usuário e nunca aceitam um preço do cliente.
 - Pedidos são limitados a cinco por usuário por minuto, com no máximo 30 itens distintos. O identificador do pedido evita duplicação em uma nova tentativa da mesma submissão.
@@ -67,7 +69,7 @@ supabase secrets set --env-file supabase/functions/.env   # copie de supabase/fu
 
 Configure a URL de notificação do Mercado Pago (`.../functions/v1/mercadopago-webhook`) no aplicativo de sandbox e use um token de teste (`TEST-...`) até validar o fluxo ponta a ponta.
 
-Ao publicar a correção do nome **Fany**, faça novo deploy de `send-order-email` e atualize o segredo `RESEND_FROM_EMAIL` para usar `Fany Cosméticos` como nome do remetente, preservando seu endereço de e-mail verificado. O carrinho migra automaticamente a chave antiga para `fany-cart-v2` no mesmo domínio. Endereços de hospedagem e URLs autorizadas no Supabase devem ser atualizados juntos caso o domínio seja alterado.
+Ao publicar o rebranding para **Veluna**, faça novo deploy de `send-order-email` e atualize o segredo `RESEND_FROM_EMAIL` para usar `Veluna` como nome do remetente, preservando seu endereço de e-mail verificado. O carrinho migra automaticamente as chaves antigas para `veluna-cart-v2` no mesmo domínio. Endereços de hospedagem e URLs autorizadas no Supabase devem ser atualizados juntos caso o domínio seja alterado.
 
 ## Primeiro acesso administrativo
 

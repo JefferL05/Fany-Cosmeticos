@@ -1,5 +1,5 @@
 // Receives Fleetbase order status webhooks and mirrors the delivery status
-// onto the Fany order. Deploy with verify_jwt = false (Fleetbase cannot send
+// onto the Veluna order. Deploy with verify_jwt = false (Fleetbase cannot send
 // a Supabase JWT); authenticity comes from the HMAC signature instead.
 //
 // Secret: FLEETBASE_WEBHOOK_SECRET (the per-webhook secret shown when the

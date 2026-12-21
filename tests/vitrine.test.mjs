@@ -5,7 +5,7 @@ import { SHOWCASE_MODE, INSTAGRAM_HANDLE, showcaseProducts } from '../lib/vitrin
 
 test('vitrine ligada: vendas pausadas até a retomada', () => {
   assert.equal(SHOWCASE_MODE, true);
-  assert.equal(INSTAGRAM_HANDLE, '@fanycosmeticos2026');
+  assert.equal(INSTAGRAM_HANDLE, '@velunacosmeticos');
 });
 
 test('vitrine tem os 3 coreanos do lote com preços previstos', () => {
