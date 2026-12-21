@@ -33,15 +33,15 @@ export function VelunaCover() {
       <div className="cover-photos" aria-hidden="true">
         <figure className="cover-photo photo-left">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/produtos/skin1004-centella-ampoule.svg" alt="" />
+          <img src="/produtos/anua-heartleaf-77-toner.svg" alt="" />
         </figure>
         <figure className="cover-photo photo-center">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/produtos/beauty-of-joseon-glow-serum.svg" alt="" />
+          <img src="/produtos/dr-althea-345-relief-cream.svg" alt="" />
         </figure>
         <figure className="cover-photo photo-right">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/produtos/tirtir-mask-fit-red-cushion.svg" alt="" />
+          <img src="/produtos/medicube-collagen-night-mask.svg" alt="" />
         </figure>
       </div>
     </section>
