@@ -82,7 +82,7 @@ export function buildShipdayCsv(orders: ShipdayOrder[]): string {
 // Plain-text summary to paste into Shipday's manual order form or WhatsApp.
 export function shipdayOrderSummary(order: ShipdayOrder): string {
   return [
-    `Pedido ${order.id.slice(0, 8)} — Fany Cosméticos`,
+    `Pedido ${order.id.slice(0, 8)} · Veluna`,
     `Cliente: ${order.customer_name}`,
     `Telefone: ${order.customer_phone ?? "-"}`,
     `Endereço: ${formatDeliveryAddress(order)}`,

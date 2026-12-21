@@ -1,4 +1,4 @@
-# Configuração comercial da Fany
+# Configuração comercial da Veluna
 
 ## Estado atual
 
@@ -26,7 +26,7 @@ Supabase → Edge Functions → Secrets:
 - `MERCADO_PAGO_ACCESS_TOKEN`: credencial de teste da aplicação.
 - `MERCADO_PAGO_WEBHOOK_SECRET`: segredo de assinatura configurado no Mercado Pago.
 - `STORE_URL`: URL pública da loja.
-- `RESEND_API_KEY` e `RESEND_FROM_EMAIL`: credencial e remetente verificado, com nome `Fany Cosméticos`.
+- `RESEND_API_KEY` e `RESEND_FROM_EMAIL`: credencial e remetente verificado, com nome `Veluna`.
 
 Configurar webhook de **pagamentos** no Mercado Pago para `https://ylcoubtyvfnoqmwkkmcn.supabase.co/functions/v1/mercadopago-webhook`. Essa função recebe assinatura do provedor e precisa de `verify_jwt = false`; as outras funções mantêm JWT ligado e verificam o usuário/serviço no código.
 

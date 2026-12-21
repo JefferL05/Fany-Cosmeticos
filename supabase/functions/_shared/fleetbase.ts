@@ -1,4 +1,4 @@
-// Pure mapping between a Fany Cosméticos order and a Fleetbase Fleet-Ops
+// Pure mapping between a Veluna order and a Fleetbase Fleet-Ops
 // order. Kept free of Deno/network code so it can be unit-tested with
 // `node --test` (see tests/fleetbase.test.mjs).
 //
@@ -9,7 +9,7 @@
 // webhooks (order.created / order.dispatched / order.completed /
 // order.cancelled) signed with HMAC-SHA256 in X-Fleetbase-Signature.
 
-export type FanyOrderForFleetbase = {
+export type VelunaOrderForFleetbase = {
   id: string;
   customer_name: string;
   customer_phone: string | null;
@@ -43,7 +43,7 @@ function clean(value: string | null | undefined): string {
 // A delivery can only be dispatched with a complete dropoff address. Orders
 // created before the address fields existed only carry the UF, so they are
 // rejected here instead of creating an undeliverable Fleetbase order.
-export function hasCompleteDeliveryAddress(order: FanyOrderForFleetbase): boolean {
+export function hasCompleteDeliveryAddress(order: VelunaOrderForFleetbase): boolean {
   return Boolean(
     clean(order.customer_name)
     && clean(order.customer_phone).replace(/\D/g, "").length >= 10
@@ -55,11 +55,11 @@ export function hasCompleteDeliveryAddress(order: FanyOrderForFleetbase): boolea
   );
 }
 
-export function buildFleetbaseOrder(order: FanyOrderForFleetbase, pickup: FleetbasePickup) {
+export function buildFleetbaseOrder(order: VelunaOrderForFleetbase, pickup: FleetbasePickup) {
   const street1 = `${clean(order.shipping_street)}, ${clean(order.shipping_number)}`;
   return {
     // Deduplication reference on the Fleetbase side: retrying the sync for
-    // the same Fany order must not create a second delivery.
+    // the same Veluna order must not create a second delivery.
     internal_id: order.id,
     payload: {
       pickup: {
@@ -85,7 +85,7 @@ export function buildFleetbaseOrder(order: FanyOrderForFleetbase, pickup: Fleetb
     },
     meta: {
       external_order_id: order.id,
-      source: "fany-cosmeticos",
+      source: "veluna",
       items: order.items.map((item) => ({ name: item.name, quantity: item.quantity })),
       total_brl: Number(order.total),
       shipping_brl: Number(order.shipping),

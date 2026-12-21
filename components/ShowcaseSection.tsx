@@ -14,7 +14,7 @@ export function ShowcaseSection() {
       <div className="section-heading">
         <div>
           <span className="eyebrow">Chegando em breve</span>
-          <h2>Os primeiros coreanos da Fany</h2>
+          <h2>Os primeiros coreanos da Veluna</h2>
         </div>
         <p>
           Estamos preparando a loja com calma. Estes são os produtos que vão

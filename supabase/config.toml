@@ -1,4 +1,4 @@
-# Supabase project configuration (Fany Cosméticos).
+# Supabase project configuration (Veluna).
 # Only the Edge Function JWT settings are pinned here; everything else keeps
 # the platform defaults. Webhook receivers must accept calls without a
 # Supabase JWT — authenticity comes from each provider's signature check

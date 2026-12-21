@@ -2,13 +2,13 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Fany Cosméticos | Beleza coreana que acolhe você",
+  title: "Veluna | Cuidar de você, de verdade, em cada detalhe",
   description:
-    "Skincare e cosméticos coreanos selecionados para transformar sua rotina de autocuidado.",
+    "Skincare e cosméticos coreanos selecionados com calma. Cuidar de você, de verdade, em cada detalhe.",
   keywords: ["cosméticos coreanos", "k-beauty", "skincare", "beleza coreana"],
   openGraph: {
-    title: "Fany Cosméticos",
-    description: "Rituais de beleza que acolhem você.",
+    title: "Veluna",
+    description: "Cuidar de você, de verdade, em cada detalhe.",
     type: "website",
     locale: "pt_BR"
   }

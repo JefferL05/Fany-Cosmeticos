@@ -9,17 +9,17 @@ parte do servidor.
 
 | Peça | Onde | Custo |
 | --- | --- | --- |
-| Loja Fany (Next.js) | Vercel | grátis (atual) |
+| Loja Veluna (Next.js) | Vercel | grátis (atual) |
 | Pedidos/pagamento | Supabase + Mercado Pago | grátis (atual) |
 | Fleetbase (API, console, socket, MySQL, Redis) | VM Oracle Always Free | R$ 0 |
 | Domínio | subdomínio DuckDNS | R$ 0 |
 | HTTPS | Caddy + Let's Encrypt automático | R$ 0 |
 
-Endereços finais (exemplo com `fany-logistica`):
+Endereços finais (exemplo com `veluna-logistica`):
 
-- Console: `https://fany-logistica.duckdns.org`
-- API: `https://api.fany-logistica.duckdns.org` → é o `FLEETBASE_API_URL` da loja
-- Socket: `wss://socket.fany-logistica.duckdns.org`
+- Console: `https://veluna-logistica.duckdns.org`
+- API: `https://api.veluna-logistica.duckdns.org` → é o `FLEETBASE_API_URL` da loja
+- Socket: `wss://socket.veluna-logistica.duckdns.org`
 
 Os nomes `api.` e `socket.` abaixo do subdomínio resolvem para o mesmo IP
 automaticamente no DuckDNS; só um subdomínio precisa ser criado.
@@ -46,7 +46,7 @@ automaticamente no DuckDNS; só um subdomínio precisa ser criado.
 
 No console: **Compute → Instances → Create instance**.
 
-- Nome: `fleetbase-fany`
+- Nome: `fleetbase-veluna`
 - Imagem: **Canonical Ubuntu 24.04** (a versão ARM/aarch64)
 - Shape: **VM.Standard.A1.Flex** com **2 OCPUs e 12 GB de memória**
   (é exatamente o teto Always Free atual; não passar disso)
@@ -78,8 +78,8 @@ containers escutam só em `127.0.0.1` (ver `docker-compose.proxy.yml`).
 ### 1.4 Criar o subdomínio DuckDNS
 
 1. Acesse <https://www.duckdns.org>, entre com Google ou GitHub.
-2. Crie um subdomínio, ex.: `fany-logistica` (se estiver ocupado, tente
-   `fanycosmeticos-logistica`).
+2. Crie um subdomínio, ex.: `veluna-logistica` (se estiver ocupado, tente
+   `velunacosmeticos-logistica`).
 3. Aponte o IP dele para o IP público da VM.
 4. Guarde o **token** da conta: ele vai direto no servidor, nunca no chat
    nem no repositório.

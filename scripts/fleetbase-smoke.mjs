@@ -8,7 +8,7 @@
 //
 // Create one real test order (test key only, live keys are refused):
 //   FLEETBASE_API_KEY=flb_test_... \
-//   FLEETBASE_PICKUP_NAME="Fany Cosméticos" \
+//   FLEETBASE_PICKUP_NAME="Veluna" \
 //   FLEETBASE_PICKUP_STREET="Rua Exemplo, 1000" \
 //   FLEETBASE_PICKUP_CITY="Ponta Porã" FLEETBASE_PICKUP_UF=MS \
 //   FLEETBASE_PICKUP_CEP=79950000 \
@@ -23,7 +23,7 @@ const apiBase = (process.env.FLEETBASE_API_URL ?? "https://api.fleetbase.io").re
 const endpoint = apiBase.endsWith("/v1") ? `${apiBase}/orders` : `${apiBase}/v1/orders`;
 
 const pickup = {
-  name: process.env.FLEETBASE_PICKUP_NAME ?? "Fany Cosméticos (teste)",
+  name: process.env.FLEETBASE_PICKUP_NAME ?? "Veluna (teste)",
   street1: process.env.FLEETBASE_PICKUP_STREET ?? "Rua Exemplo, 1000",
   city: process.env.FLEETBASE_PICKUP_CITY ?? "Ponta Porã",
   province: process.env.FLEETBASE_PICKUP_UF ?? "MS",
@@ -33,11 +33,11 @@ const pickup = {
 };
 
 const payload = {
-  internal_id: `fany-smoke-${Date.now()}`,
+  internal_id: `veluna-smoke-${Date.now()}`,
   payload: {
     pickup,
     dropoff: {
-      name: "Cliente Teste Fany",
+      name: "Cliente Teste Veluna",
       street1: "Rua das Flores, 123",
       neighborhood: "Centro",
       city: pickup.city,
@@ -47,7 +47,7 @@ const payload = {
       phone: "67999998888",
     },
   },
-  meta: { source: "fany-cosmeticos-smoke-test", items: [{ name: "Produto de teste", quantity: 1 }] },
+  meta: { source: "veluna-smoke-test", items: [{ name: "Produto de teste", quantity: 1 }] },
 };
 
 if (!send) {
