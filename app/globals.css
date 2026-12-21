@@ -420,3 +420,51 @@ button:disabled { opacity: .55; cursor: not-allowed; }
   .category-card strong { font-size: 20px; }
   .hair-feature { grid-template-columns: 1fr; }
 }
+
+/* Apresentação do produto com slides por scroll (20/12/2026). */
+.showcase-open { width: 100%; border: 0; padding: 0; cursor: pointer; font: inherit; }
+.showcase-open-hint { position: absolute; right: 12px; bottom: 12px; z-index: 3; padding: 7px 12px; border-radius: 999px; background: rgba(68,56,60,.82); color: #fff8fa; font-size: 11px; font-weight: 700; letter-spacing: .04em; }
+.showcase-title-button { border: 0; background: none; padding: 0; cursor: pointer; text-align: left; font: inherit; color: inherit; }
+.showcase-title-button:hover { color: var(--rose-600); }
+.presentation-overlay { position: fixed; inset: 0; z-index: 80; background: rgba(52,36,42,.55); backdrop-filter: blur(6px); display: grid; place-items: end center; }
+.presentation-panel { position: relative; width: min(680px, 100%); max-height: 94dvh; overflow-y: auto; background: var(--bg); border-radius: 28px 28px 0 0; box-shadow: 0 -18px 60px rgba(52,36,42,.35); }
+@media (min-width: 760px) {
+  .presentation-overlay { place-items: center; padding: 24px; }
+  .presentation-panel { border-radius: 28px; max-height: 92dvh; }
+}
+.presentation-close { position: absolute; right: 14px; top: 14px; z-index: 6; width: 42px; height: 42px; border: 1px solid var(--line); border-radius: 50%; background: rgba(255,255,255,.92); font-size: 24px; line-height: 1; cursor: pointer; }
+.presentation-carousel { position: relative; }
+.presentation-track { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+.presentation-track::-webkit-scrollbar { display: none; }
+.presentation-slide { position: relative; flex: 0 0 100%; scroll-snap-align: start; scroll-snap-stop: always; min-height: 480px; padding: 44px clamp(22px, 6vw, 48px) 64px; background: linear-gradient(160deg, #fff6f1, #fbe9ee 58%, #f4d9e1); }
+.presentation-slide h3 { margin: 10px 0 14px; font-family: var(--serif); font-size: clamp(30px, 6vw, 42px); line-height: 1.04; font-weight: 600; }
+.presentation-slide h3 small { font-size: .48em; color: var(--muted); }
+.slide-cover { display: grid; justify-items: center; align-content: start; text-align: center; padding-top: 30px; }
+.presentation-moon { position: absolute; right: 34px; top: 30px; width: 54px; height: 54px; border-radius: 50%; box-shadow: 14px 6px 0 0 #d9a441; transform: rotate(-18deg); opacity: .9; }
+.slide-cover img { width: min(300px, 72vw); aspect-ratio: 4 / 5; object-fit: contain; border-radius: 180px 180px 24px 24px; background: #fff; box-shadow: 0 24px 44px rgba(90,57,67,.18); }
+.slide-cover-copy { margin-top: 18px; max-width: 480px; }
+.slide-cover-copy h3 { margin: 6px 0 8px; }
+.slide-cover-copy p { margin: 0; color: var(--rose-600); font-weight: 600; line-height: 1.55; }
+.slide-text { color: var(--muted); line-height: 1.75; max-width: 520px; }
+.slide-seals { margin-top: 22px; }
+.slide-steps { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 14px; }
+.slide-steps li { display: flex; align-items: center; gap: 14px; padding: 14px 16px; border-radius: 16px; background: rgba(255,255,255,.78); border: 1px solid var(--line); font-weight: 600; line-height: 1.45; }
+.slide-steps li span { flex: 0 0 auto; width: 34px; height: 34px; display: grid; place-items: center; border-radius: 50%; background: var(--ink); color: #fff8fa; font-family: var(--serif); font-size: 18px; }
+.slide-price { margin-top: 26px; }
+.slide-price strong { font-size: 30px; }
+.presentation-arrow { position: absolute; top: 42%; z-index: 5; width: 42px; height: 42px; border: 1px solid var(--line); border-radius: 50%; background: rgba(255,255,255,.92); font-size: 26px; line-height: 1; cursor: pointer; }
+.presentation-arrow.prev { left: 10px; }
+.presentation-arrow.next { right: 10px; }
+.presentation-arrow:disabled { opacity: .35; cursor: default; }
+.presentation-dots { position: absolute; left: 50%; bottom: 20px; transform: translateX(-50%); display: flex; gap: 8px; z-index: 5; }
+.presentation-dots button { width: 9px; height: 9px; padding: 0; border: 0; border-radius: 999px; background: rgba(158,96,113,.35); cursor: pointer; transition: width .2s, background .2s; }
+.presentation-dots button.active { width: 26px; background: var(--rose-600); }
+.presentation-hint { position: absolute; right: 20px; bottom: 16px; color: var(--rose-600); font-size: 12px; font-weight: 700; }
+.presentation-body { padding: 26px clamp(22px, 6vw, 48px) 38px; }
+.presentation-body .showcase-cta { max-width: 360px; }
+.presentation-note { color: var(--muted); font-size: 13px; }
+.presentation-back { margin-top: 22px; border: 0; background: none; padding: 8px 0; cursor: pointer; font-weight: 700; color: var(--rose-600); }
+@media (max-width: 560px) {
+  .presentation-slide { min-height: 520px; }
+  .presentation-arrow { display: none; }
+}

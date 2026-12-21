@@ -203,3 +203,207 @@ export const hairProducts: ShowcaseProduct[] = [
     image: "/produtos/elizavecca-cer100-essence-oil.svg",
   },
 ];
+
+// Apresentação completa ao tocar no produto (pedido de 20/12/2026): slides
+// por scroll, benefícios, rotina e FAQ. Textos originais Veluna, sem
+// travessão e sem promessa de resultado. Vale para skincare e cabelos.
+export type ProductPresentation = {
+  seals: string[];
+  audience: string;
+  benefits: string[];
+  routineTitle: string;
+  routine: string[];
+  highlights: string[];
+  faq: { question: string; answer: string }[];
+};
+
+const comingSoonFaq = {
+  question: "Quando chega na Veluna?",
+  answer:
+    "Estamos preparando a loja com calma e este produto faz parte da primeira leva. Entre para a lista de espera no Instagram @velunacosmeticos e seja avisada no lançamento.",
+};
+
+export const presentations: Record<string, ProductPresentation> = {
+  "boj-relief-sun": {
+    seals: ["Coreano original", "Uso diário", "Textura leve"],
+    audience:
+      "Para quem quer fechar a rotina da manhã com protetor solar sem sensação pesada, inclusive antes da maquiagem.",
+    benefits: ["Proteção diária", "Textura leve", "Acabamento confortável", "Boa base para maquiagem"],
+    routineTitle: "Como entra na rotina",
+    routine: ["Limpe e hidrate a pele", "Aplique como último passo da manhã", "Espalhe por rosto e pescoço", "Reaplique ao longo do dia se ficar ao sol"],
+    highlights: ["Arroz e niacinamida na fórmula", "Frasco prático de 50 ml", "Da marca coreana Beauty of Joseon"],
+    faq: [
+      { question: "Usa de manhã ou à noite?", answer: "De manhã, como último passo do skincare. À noite, retire com a limpeza, como faz com a maquiagem." },
+      comingSoonFaq,
+    ],
+  },
+  "cosrx-snail-96": {
+    seals: ["Coreano original", "Clássico coreano", "Hidratação em camadas"],
+    audience:
+      "Para quem gosta de rotina em camadas e quer uma essência de textura gel entre a limpeza e o hidratante.",
+    benefits: ["Hidratação em camadas", "Textura gel leve", "Pele macia ao toque", "Rende bem"],
+    routineTitle: "Como entra na rotina",
+    routine: ["Limpe a pele", "Aplique a essência com as mãos", "Pressione de leve até absorver", "Finalize com hidratante"],
+    highlights: ["Mucina de caracol na fórmula", "100 ml de produto", "Um dos clássicos da beleza coreana"],
+    faq: [
+      { question: "A textura é pegajosa?", answer: "Ela tem textura de gel e forma um filme leve na pele. Com pouca quantidade, a sensação fica confortável para a maioria das pessoas." },
+      comingSoonFaq,
+    ],
+  },
+  "romand-juicy-tint": {
+    seals: ["Coreano original", "Brilho suculento", "Cor construível"],
+    audience:
+      "Para quem quer cor nos lábios com brilho e aparência saudável, sem precisar de uma maquiagem completa.",
+    benefits: ["Cor com brilho", "Aplicação fácil", "Efeito lábio saudável", "Cabe em qualquer nécessaire"],
+    routineTitle: "Como usar",
+    routine: ["Aplique no centro dos lábios", "Espalhe com o aplicador ou o dedo", "Repita para intensificar a cor", "Retoque quando quiser"],
+    highlights: ["Acabamento brilhante", "Cor que você dosa", "Queridinho da maquiagem coreana"],
+    faq: [
+      { question: "O tom já está definido?", answer: "Os tons da primeira leva serão confirmados no lançamento. Na lista de espera você recebe a novidade em primeira mão." },
+      comingSoonFaq,
+    ],
+  },
+  "skin1004-centella-ampoule": {
+    seals: ["Coreano original", "Textura aquosa", "Absorção rápida"],
+    audience:
+      "Para quem quer um passo leve de cuidado diário, que entra na rotina sem pesar e combina com outros produtos.",
+    benefits: ["Leveza na pele", "Absorção rápida", "Rotina simples", "Combina com tudo"],
+    routineTitle: "Como entra na rotina",
+    routine: ["Limpe a pele", "Use o tônico se tiver", "Aplique algumas gotas da ampola", "Finalize com hidratante"],
+    highlights: ["Centella de Madagascar na fórmula", "Textura aquosa de 55 ml", "Conta gotas prático"],
+    faq: [
+      { question: "Pode usar todo dia?", answer: "Sim, a proposta é de uso diário, de manhã e à noite. Como todo cosmético, observe como a sua pele responde." },
+      comingSoonFaq,
+    ],
+  },
+  "cosrx-low-ph-cleanser": {
+    seals: ["Coreano original", "Uso diário", "Gel de limpeza"],
+    audience:
+      "Para quem quer o primeiro passo da rotina coreana: limpar o rosto de manhã e à noite com um gel de uso diário.",
+    benefits: ["Limpeza diária", "Sensação de frescor", "Prepara para o tônico", "Frasco que rende"],
+    routineTitle: "Como entra na rotina",
+    routine: ["Molhe o rosto", "Massageie o gel com as mãos", "Enxágue bem", "Siga com tônico e hidratante"],
+    highlights: ["150 ml de produto", "Gel de limpeza facial", "Primeiro passo da rotina coreana"],
+    faq: [
+      { question: "Usa de manhã e à noite?", answer: "Sim. De manhã ele acorda a pele e à noite remove o dia, depois do óleo de limpeza se você usar maquiagem ou protetor." },
+      comingSoonFaq,
+    ],
+  },
+  "boj-glow-serum": {
+    seals: ["Coreano original", "Própolis e niacinamida", "Etapa de tratamento"],
+    audience:
+      "Para quem quer um sérum concentrado na etapa de tratamento, buscando um viço bonito e natural no dia a dia.",
+    benefits: ["Viço natural", "Textura de sérum", "Rotina de tratamento", "Mesma marca do protetor"],
+    routineTitle: "Como entra na rotina",
+    routine: ["Limpe a pele", "Aplique o tônico", "Use algumas gotas do sérum", "Finalize com hidratante"],
+    highlights: ["Própolis e niacinamida na fórmula", "Frasco de 30 ml", "Beauty of Joseon original"],
+    faq: [
+      { question: "Combina com o protetor da mesma marca?", answer: "Combina. O sérum entra na etapa de tratamento e o protetor fecha a rotina da manhã." },
+      comingSoonFaq,
+    ],
+  },
+  "anua-heartleaf-77-toner": {
+    seals: ["Coreano original", "Heartleaf 77%", "Frasco grande"],
+    audience:
+      "Para quem quer preparar a pele logo depois da limpeza, com um tônico aquoso de grande volume para uso diário.",
+    benefits: ["Prepara a pele", "Textura aquosa", "Uso diário", "250 ml que rendem"],
+    routineTitle: "Como entra na rotina",
+    routine: ["Limpe a pele", "Aplique o tônico com as mãos ou algodão", "Pressione de leve", "Siga com essência ou sérum"],
+    highlights: ["Heartleaf na fórmula", "250 ml de produto", "Febre do skincare coreano"],
+    faq: [
+      { question: "Tônico é obrigatório?", answer: "Não é obrigatório, mas na rotina coreana ele prepara a pele para receber melhor os próximos passos." },
+      comingSoonFaq,
+    ],
+  },
+  "tirtir-mask-fit-red-cushion": {
+    seals: ["Coreano original", "Base cushion", "Pele viçosa"],
+    audience:
+      "Para quem quer cobertura bonita com aplicação prática, no formato cushion que a Coreia popularizou.",
+    benefits: ["Cobertura bonita", "Aplicação prática", "Acabamento viçoso", "Retoque fácil"],
+    routineTitle: "Como usar",
+    routine: ["Prepare a pele com hidratante", "Pressione a esponja no cushion", "Aplique com batidinhas leves", "Construa a cobertura onde quiser"],
+    highlights: ["Formato cushion de 18 g", "Esponja de aplicação inclusa", "O tom será escolhido no lançamento"],
+    faq: [
+      { question: "Como escolho meu tom?", answer: "No lançamento vamos ajudar você a acertar a cor antes de fechar o pedido, com calma e sem pressa." },
+      comingSoonFaq,
+    ],
+  },
+  "anua-cleansing-oil": {
+    seals: ["Coreano original", "Limpeza dupla", "Tira maquiagem"],
+    audience:
+      "Para quem usa maquiagem ou protetor solar e quer o primeiro passo da limpeza dupla à noite, sem esfregar a pele.",
+    benefits: ["Remove maquiagem", "Remove protetor", "Sem esfregar", "Prepara o gel de limpeza"],
+    routineTitle: "Como entra na rotina",
+    routine: ["Aplique o óleo na pele seca", "Massageie com calma", "Emulsione com um pouco de água", "Enxágue e siga com o gel"],
+    highlights: ["Heartleaf na fórmula", "200 ml de produto", "Primeiro passo da noite"],
+    faq: [
+      { question: "Precisa do gel depois?", answer: "Na limpeza dupla, sim: o óleo tira maquiagem e protetor, e o gel finaliza a limpeza da pele." },
+      comingSoonFaq,
+    ],
+  },
+  "cosrx-acne-patch": {
+    seals: ["Coreano original", "24 unidades", "Discreto"],
+    audience:
+      "Para ter na nécessaire naqueles dias de espinha inesperada, como um cuidado pontual e discreto.",
+    benefits: ["Cuidado pontual", "Discreto na pele", "Fácil de usar", "Completa o pedido"],
+    routineTitle: "Como usar",
+    routine: ["Limpe e seque a região", "Cole o adesivo sobre a espinha", "Deixe agir por horas", "Retire e siga a rotina"],
+    highlights: ["24 adesivos no pacote", "Pequeno e prático", "Essencial de nécessaire"],
+    faq: [
+      { question: "Pode usar com maquiagem?", answer: "Ele é discreto, mas o ideal é usar na pele limpa, de preferência à noite, para agir com calma." },
+      comingSoonFaq,
+    ],
+  },
+  "elizavecca-cer100-shampoo": {
+    seals: ["Coreano original", "Uso diário", "Frasco grande"],
+    audience:
+      "Para quem quer uma lavagem diária com cuidado extra com os fios, em especial cabelos que pedem maciez e alinhamento.",
+    benefits: ["Limpeza sem ressecar", "Maciez no toque", "Brilho natural", "Fios mais alinhados"],
+    routineTitle: "Como usar",
+    routine: ["Molhe bem o cabelo", "Massageie couro cabeludo e comprimento", "Enxágue com água morna", "Finalize com essência ou óleo"],
+    highlights: ["Colágeno e queratina na fórmula", "Sensação refrescante", "500 ml para render"],
+    faq: [
+      { question: "Para quem é esse shampoo?", answer: "Para a lavagem de todos os dias, com cuidado extra com os fios. Como todo cosmético, o resultado varia de pessoa para pessoa." },
+      comingSoonFaq,
+    ],
+  },
+  "elizavecca-cer100-essence": {
+    seals: ["Coreano original", "Sem enxágue", "Maciez e brilho"],
+    audience:
+      "Para quem quer finalizar o cabelo depois do banho com maciez e brilho, sem enxaguar e sem pesar.",
+    benefits: ["Maciez imediata", "Brilho no fio", "Fácil de pentear", "Não pesa"],
+    routineTitle: "Como usar",
+    routine: ["Lave e tire o excesso de água", "Aplique poucas gotas no comprimento", "Concentre nas pontas", "Penteie e finalize como quiser"],
+    highlights: ["Essência sem enxágue de 150 ml", "Mesma linha do shampoo", "Poucas gotas por uso"],
+    faq: [
+      { question: "Usa no cabelo molhado ou seco?", answer: "Dos dois jeitos. No molhado ajuda a pentear e no seco dá um toque final de maciez nas pontas." },
+      comingSoonFaq,
+    ],
+  },
+  "elizavecca-cer100-curl-cream": {
+    seals: ["Coreano original", "Para cachos", "Definição leve"],
+    audience:
+      "Para quem usa o cabelo cacheado ou ondulado e quer definição com toque macio no dia a dia.",
+    benefits: ["Definição leve", "Toque macio", "Cachos alinhados", "Uso diário"],
+    routineTitle: "Como usar",
+    routine: ["Lave e condicione", "Aplique o creme nos fios úmidos", "Amasse os cachos de baixo para cima", "Deixe secar naturalmente ou com difusor"],
+    highlights: ["Creme finalizador de 120 ml", "Mesma linha CER-100", "Pensado para cachos e ondas"],
+    faq: [
+      { question: "Pesa no cabelo fino?", answer: "Use pouca quantidade e concentre no comprimento. Assim a definição vem sem pesar." },
+      comingSoonFaq,
+    ],
+  },
+  "elizavecca-cer100-essence-oil": {
+    seals: ["Coreano original", "Óleo leve", "Pontas e frizz"],
+    audience:
+      "Para quem quer selar as pontas depois da escova ou no cabelo seco, com brilho e sem sensação oleosa.",
+    benefits: ["Brilho nas pontas", "Menos frizz aparente", "Toque leve", "Finalização rápida"],
+    routineTitle: "Como usar",
+    routine: ["Coloque poucas gotas nas mãos", "Esfregue para aquecer", "Passe nas pontas e no comprimento", "Evite a raiz"],
+    highlights: ["Óleo finalizador de 100 ml", "Mesma linha CER-100", "Poucas gotas por uso"],
+    faq: [
+      { question: "Deixa o cabelo oleoso?", answer: "Com poucas gotas só nas pontas, a proposta é brilho sem sensação oleosa. Comece com pouco e ajuste." },
+      comingSoonFaq,
+    ],
+  },
+};
