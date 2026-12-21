@@ -137,14 +137,28 @@ export function ProductPresentation({
                 ))}
                 <li>Coreano original, escolhido com calma pela Veluna</li>
               </ul>
-              <div className="price-row slide-price">
-                <strong>{money.format(product.referencePrice)}</strong>
-                <span className="showcase-price-note">preço previsto</span>
-              </div>
-              <p className="slide-text">
-                Ainda não está à venda. Preço de referência, sujeito a
-                confirmação no lançamento.
-              </p>
+              {product.referencePrice === null ? (
+                <>
+                  <div className="price-row slide-price">
+                    <strong>Preço a confirmar no lançamento</strong>
+                  </div>
+                  <p className="slide-text">
+                    Ainda não está à venda. Entre para a lista de espera e
+                    seja avisada quando o preço for confirmado.
+                  </p>
+                </>
+              ) : (
+                <>
+                  <div className="price-row slide-price">
+                    <strong>{money.format(product.referencePrice)}</strong>
+                    <span className="showcase-price-note">preço previsto</span>
+                  </div>
+                  <p className="slide-text">
+                    Ainda não está à venda. Preço de referência, sujeito a
+                    confirmação no lançamento.
+                  </p>
+                </>
+              )}
             </section>
           </div>
 

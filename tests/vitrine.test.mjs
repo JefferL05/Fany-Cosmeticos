@@ -24,7 +24,11 @@ test('vitrine só com Anua, Dr. Althea e Medicube', () => {
   for (const product of showcaseProducts) {
     assert.ok(product.name.length > 0);
     assert.ok(product.size.length > 0);
-    assert.ok(product.referencePrice > 0);
+    if (product.category === 'cabelos') {
+      assert.equal(product.referencePrice, null);
+    } else {
+      assert.ok(product.referencePrice > 0);
+    }
     assert.equal('stock' in product, false);
     assert.equal('pixPrice' in product, false);
     assert.match(product.image, /^\/produtos\/.+\.svg$/);
@@ -58,4 +62,13 @@ test('todos os produtos têm apresentação com slides, sem travessão', async (
   assert.doesNotMatch(component, /Adicionar ao carrinho|Finalizar compra/);
   const css = readFileSync(new URL('../app/globals.css', import.meta.url), 'utf8');
   assert.match(css, /scroll-snap-type: x mandatory/);
+});
+
+
+test('capilares sem preço, com preço a confirmar no lançamento', () => {
+  const showcase = readFileSync(new URL('../components/ShowcaseSection.tsx', import.meta.url), 'utf8');
+  const presentation = readFileSync(new URL('../components/ProductPresentation.tsx', import.meta.url), 'utf8');
+  assert.match(showcase, /Preço a confirmar no lançamento/);
+  assert.match(presentation, /Preço a confirmar no lançamento/);
+  assert.doesNotMatch(showcase, /money\.format\(shampoo\.referencePrice\)/);
 });
