@@ -21,13 +21,16 @@ export type ShowcaseProduct = {
   description: string;
   color: "cream" | "rose" | "berry";
   image: string;
+  category?: "cabelos";
 };
 
 // Catálogo reformulado em 20/12/2026 por decisão de Jefferson: só três
 // marcas, Dr. Althea, Anua e Medicube. Produtos reais conferidos na
 // StyleKorean nessa data, preços previstos na lógica conservadora da
-// vitrine. A aba Cabelos saiu porque as três marcas não têm linha capilar
-// conferível na StyleKorean; as abas agora são por marca.
+// vitrine. As abas são por marca, mais a aba Cabelos com a linha capilar
+// Rosemary PDRN da Medicube, conferida na StyleKorean em 21/12/2026:
+// shampoo US$ 26,90, condicionador US$ 26,90, sérum capilar US$ 21,00,
+// máscara US$ 31,90 e óleo US$ 23,90.
 export const showcaseProducts: ShowcaseProduct[] = [
   {
     id: "anua-heartleaf-77-toner",
@@ -193,6 +196,66 @@ export const showcaseProducts: ShowcaseProduct[] = [
     description: "Hidratante em gel para fechar a rotina, em tamanho grande para render por muito tempo.",
     color: "berry",
     image: "/produtos/medicube-collagen-jelly-cream.svg",
+  },
+  {
+    id: "medicube-rosemary-pdrn-shampoo",
+    brand: "Medicube",
+    name: "Rosemary PDRN Cooling Thickening Shampoo",
+    size: "400 ml",
+    referencePrice: 189,
+    tagline: "Shampoo refrescante de alecrim para o cuidado diário do couro cabeludo",
+    description: "Limpeza diária com sensação refrescante e frasco grande, o primeiro passo da linha capilar da Medicube.",
+    color: "rose",
+    image: "/produtos/medicube-rosemary-pdrn-shampoo.svg",
+    category: "cabelos",
+  },
+  {
+    id: "medicube-rosemary-pdrn-conditioner",
+    brand: "Medicube",
+    name: "Rosemary PDRN Hair & Scalp Conditioner",
+    size: "250 ml",
+    referencePrice: 189,
+    tagline: "Condicionador da mesma linha para maciez depois da lavagem",
+    description: "Segundo passo da rotina capilar, para desembaraçar e deixar os fios mais macios ao toque.",
+    color: "cream",
+    image: "/produtos/medicube-rosemary-pdrn-conditioner.svg",
+    category: "cabelos",
+  },
+  {
+    id: "medicube-rosemary-pdrn-scalp-serum",
+    brand: "Medicube",
+    name: "Rosemary PDRN Scalp Serum",
+    size: "20 ml",
+    referencePrice: 149,
+    tagline: "Sérum concentrado para o cuidado do couro cabeludo",
+    description: "Aplicador preciso para usar direto no couro cabeludo, como etapa de cuidado depois da lavagem.",
+    color: "berry",
+    image: "/produtos/medicube-rosemary-pdrn-scalp-serum.svg",
+    category: "cabelos",
+  },
+  {
+    id: "medicube-rosemary-pdrn-hair-mask",
+    brand: "Medicube",
+    name: "Rosemary PDRN Damage Care Hair Mask",
+    size: "200 ml",
+    referencePrice: 219,
+    tagline: "Máscara capilar para os dias de cuidado mais profundo",
+    description: "Tratamento semanal para fios que pedem mais maciez e aparência cuidada depois de química ou calor.",
+    color: "rose",
+    image: "/produtos/medicube-rosemary-pdrn-hair-mask.svg",
+    category: "cabelos",
+  },
+  {
+    id: "medicube-rosemary-pdrn-hair-oil",
+    brand: "Medicube",
+    name: "Rosemary PDRN Silk Hair Oil",
+    size: "100 ml",
+    referencePrice: 169,
+    tagline: "Óleo finalizador para brilho e toque sedoso",
+    description: "Finalização leve para as pontas, com brilho e sensação de fios alinhados sem pesar.",
+    color: "cream",
+    image: "/produtos/medicube-rosemary-pdrn-hair-oil.svg",
+    category: "cabelos",
   },
 ];
 
@@ -392,6 +455,67 @@ export const presentations: Record<string, ProductPresentation> = {
     highlights: ["110 ml de produto", "Colágeno na fórmula", "Medicube original"],
     faq: [
       { question: "Gel combina com pele oleosa?", answer: "Textura em gel costuma agradar quem não gosta de creme pesado. Use uma camada fina e ajuste." },
+      comingSoonFaq,
+    ],
+  },
+
+  "medicube-rosemary-pdrn-shampoo": {
+    seals: ["Coreano original", "Medicube", "Linha capilar", "Em breve na Veluna"],
+    audience: "Para quem busca limpeza diária com sensação refrescante e um frasco grande que rende para a família.",
+    benefits: ["Sensação refrescante", "Limpeza diária", "Frasco de 400 ml", "Alecrim e PDRN na fórmula"],
+    routineTitle: "Como entra na rotina",
+    routine: ["Molhe bem os cabelos", "Massageie o couro cabeludo com calma", "Deixe a espuma agir por instantes", "Enxágue e siga com o condicionador"],
+    highlights: ["400 ml de produto", "Linha Rosemary PDRN", "Medicube original"],
+    faq: [
+      { question: "Pode usar todo dia?", answer: "A proposta é de uso diário. Ajuste a frequência ao seu tipo de cabelo e observe como os fios respondem." },
+      comingSoonFaq,
+    ],
+  },
+  "medicube-rosemary-pdrn-conditioner": {
+    seals: ["Coreano original", "Medicube", "Linha capilar", "Em breve na Veluna"],
+    audience: "Para quem quer maciez e desembaraço logo depois do shampoo, na mesma linha de cuidado.",
+    benefits: ["Maciez ao toque", "Ajuda a desembaraçar", "Par do shampoo", "Uso diário"],
+    routineTitle: "Como entra na rotina",
+    routine: ["Lave com o shampoo", "Retire o excesso de água", "Aplique no comprimento e nas pontas", "Deixe agir alguns minutos e enxágue"],
+    highlights: ["250 ml de produto", "Linha Rosemary PDRN", "Medicube original"],
+    faq: [
+      { question: "Passa na raiz?", answer: "Concentre no comprimento e nas pontas. No couro cabeludo, quem cuida é o shampoo e o sérum da linha." },
+      comingSoonFaq,
+    ],
+  },
+  "medicube-rosemary-pdrn-scalp-serum": {
+    seals: ["Coreano original", "Medicube", "Linha capilar", "Em breve na Veluna"],
+    audience: "Para quem quer uma etapa de cuidado direto no couro cabeludo, com aplicador preciso e sem desperdício.",
+    benefits: ["Aplicador preciso", "Cuidado do couro cabeludo", "Textura leve", "Depois da lavagem"],
+    routineTitle: "Como entra na rotina",
+    routine: ["Lave e seque com a toalha", "Separe os cabelos em partes", "Aplique direto no couro cabeludo", "Massageie de leve com as pontas dos dedos"],
+    highlights: ["Frasco de 20 ml", "Linha Rosemary PDRN", "Medicube original"],
+    faq: [
+      { question: "Enxágua depois?", answer: "Não, ele fica no couro cabeludo como etapa de cuidado. Siga as orientações do rótulo quando o produto chegar." },
+      comingSoonFaq,
+    ],
+  },
+  "medicube-rosemary-pdrn-hair-mask": {
+    seals: ["Coreano original", "Medicube", "Linha capilar", "Em breve na Veluna"],
+    audience: "Para quem faz química, usa calor com frequência ou sente os fios pedindo um cuidado semanal mais profundo.",
+    benefits: ["Cuidado semanal", "Maciez intensa", "Fios mais alinhados", "Momento de ritual"],
+    routineTitle: "Como entra na rotina",
+    routine: ["Lave com o shampoo", "Retire o excesso de água", "Aplique a máscara no comprimento", "Deixe agir e enxágue bem"],
+    highlights: ["200 ml de produto", "Linha Rosemary PDRN", "Medicube original"],
+    faq: [
+      { question: "Usa quantas vezes por semana?", answer: "Uma ou duas vezes por semana costuma bastar. Nos outros dias, shampoo e condicionador dão conta." },
+      comingSoonFaq,
+    ],
+  },
+  "medicube-rosemary-pdrn-hair-oil": {
+    seals: ["Coreano original", "Medicube", "Linha capilar", "Em breve na Veluna"],
+    audience: "Para quem quer finalizar com brilho e toque sedoso, controlando o frizz das pontas sem pesar.",
+    benefits: ["Brilho nas pontas", "Toque sedoso", "Finalização leve", "Poucas gotas rendem"],
+    routineTitle: "Como entra na rotina",
+    routine: ["Seque ou deixe os fios úmidos", "Aqueça poucas gotas nas mãos", "Aplique do meio para as pontas", "Evite a raiz para não pesar"],
+    highlights: ["100 ml de produto", "Linha Rosemary PDRN", "Medicube original"],
+    faq: [
+      { question: "Serve para cabelo fino?", answer: "Serve, com poucas gotas e só nas pontas. Comece com menos e ajuste ao seu cabelo." },
       comingSoonFaq,
     ],
   },

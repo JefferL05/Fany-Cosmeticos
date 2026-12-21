@@ -89,6 +89,7 @@ export function ShowcaseSection() {
   }
   useEffect(() => {
     const hash = window.location.hash.replace("#", "");
+    if (hash === "cabelos") setTab("Cabelos");
     const brand = showcaseBrands.find(
       (b) => b.toLowerCase().replace(/[^a-z]/g, "") === hash,
     );
@@ -98,9 +99,19 @@ export function ShowcaseSection() {
     Anua: "/produtos/anua-heartleaf-77-toner.svg",
     "Dr. Althea": "/produtos/dr-althea-345-relief-cream.svg",
     Medicube: "/produtos/medicube-collagen-night-mask.svg",
+    Cabelos: "/produtos/medicube-rosemary-pdrn-shampoo.svg",
   };
+  const tabs = [...showcaseBrands, "Cabelos"];
+  const tabProducts =
+    tab === "Cabelos"
+      ? showcaseProducts.filter((p) => p.category === "cabelos")
+      : showcaseProducts.filter((p) => p.brand === tab && !p.category);
+  const shampoo = showcaseProducts.find(
+    (p) => p.id === "medicube-rosemary-pdrn-shampoo",
+  );
   return (
     <section className="catalog showcase" id="vitrine">
+      <span id="cabelos" />
       <div className="section-heading">
         <div>
           <span className="eyebrow">Chegando em breve</span>
@@ -114,8 +125,8 @@ export function ShowcaseSection() {
         </p>
       </div>
 
-      <div className="category-cards" role="tablist" aria-label="Marcas da vitrine">
-        {showcaseBrands.map((brand) => (
+      <div className="category-cards" role="tablist" aria-label="Marcas e categorias da vitrine">
+        {tabs.map((brand) => (
           <button
             key={brand}
             type="button"
@@ -128,17 +139,99 @@ export function ShowcaseSection() {
             <img src={brandImages[brand]} alt="" />
             <strong>{brand}</strong>
             <span>
-              {showcaseProducts.filter((p) => p.brand === brand).length}{" "}
+              {brand === "Cabelos"
+                ? showcaseProducts.filter((p) => p.category === "cabelos").length
+                : showcaseProducts.filter((p) => p.brand === brand && !p.category).length}{" "}
               produtos em breve
             </span>
           </button>
         ))}
       </div>
 
-      <ProductGrid
-        products={showcaseProducts.filter((p) => p.brand === tab)}
-        onOpen={openProduct}
-      />
+      {tab === "Cabelos" && shampoo && (
+        <div className="hair-feature">
+          <button
+            type="button"
+            className="hair-feature-photo showcase-open"
+            data-open-id={shampoo.id}
+            onClick={() => openProduct(shampoo)}
+            aria-label={`Ver apresentação de ${shampoo.brand} ${shampoo.name}`}
+          >
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={shampoo.image} alt={`${shampoo.brand} ${shampoo.name}`} />
+            <span className="product-badge">Em breve</span>
+            <span className="showcase-open-hint">Ver apresentação</span>
+          </button>
+          <div className="hair-feature-copy">
+            <div className="hair-seals">
+              <span>Coreano original</span>
+              <span>Medicube</span>
+              <span>Uso diário</span>
+              <span>Frasco grande</span>
+            </div>
+            <span className="eyebrow">Cabelos · Medicube</span>
+            <h3>
+              Shampoo Rosemary PDRN <small>· 400 ml</small>
+            </h3>
+            <p>
+              O destaque da linha capilar da Medicube: limpeza diária com
+              sensação refrescante de alecrim e frasco grande para render
+              na rotina da família. Preço previsto de{" "}
+              {money.format(shampoo.referencePrice)}, ainda não está à venda.
+            </p>
+            <h4>Indicado para quem busca</h4>
+            <div className="hair-chips">
+              <span>Sensação refrescante</span>
+              <span>Cuidado diário</span>
+              <span>Couro cabeludo limpo</span>
+              <span>Brilho e maciez</span>
+              <span>Frasco que rende</span>
+            </div>
+            <h4>O que esse produto oferece</h4>
+            <ul className="hair-points">
+              <li>Alecrim e PDRN na fórmula, a assinatura da linha</li>
+              <li>400 ml para uso diário sem pressa de acabar</li>
+              <li>Combina com condicionador, máscara e óleo da mesma linha</li>
+            </ul>
+            <div className="hair-faq">
+              <details>
+                <summary>Para quem é a linha Rosemary PDRN?</summary>
+                <p>
+                  Para quem quer uma rotina capilar completa e simples:
+                  shampoo, condicionador, sérum para o couro cabeludo,
+                  máscara semanal e óleo finalizador, tudo da Medicube.
+                </p>
+              </details>
+              <details>
+                <summary>Como usa o shampoo?</summary>
+                <p>
+                  Molhe bem os cabelos, massageie o couro cabeludo com
+                  calma, deixe a espuma agir por instantes e enxágue.
+                  Depois siga com o condicionador da linha.
+                </p>
+              </details>
+              <details>
+                <summary>Quando chega na Veluna?</summary>
+                <p>
+                  A linha capilar faz parte da primeira leva da loja.
+                  Entre para a lista de espera no Instagram{" "}
+                  {INSTAGRAM_HANDLE} e seja avisada no lançamento.
+                </p>
+              </details>
+            </div>
+            <a
+              className="add-button showcase-cta hair-cta"
+              href={INSTAGRAM_URL}
+              target="_blank"
+              rel="noreferrer"
+            >
+              Avise-me no lançamento
+            </a>
+          </div>
+        </div>
+      )}
+
+      <ProductGrid products={tabProducts} onOpen={openProduct} />
 
       {selected && (
         <ProductPresentation product={selected} onClose={closeProduct} />

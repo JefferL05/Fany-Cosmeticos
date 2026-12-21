@@ -9,14 +9,18 @@ test('vitrine ligada: vendas pausadas até a retomada', () => {
 });
 
 test('vitrine só com Anua, Dr. Althea e Medicube', () => {
-  assert.equal(showcaseProducts.length, 15);
+  assert.equal(showcaseProducts.length, 20);
   assert.deepEqual(
     [...new Set(showcaseProducts.map(p => p.brand))].sort(),
     ['Anua', 'Dr. Althea', 'Medicube'],
   );
-  for (const brand of ['Anua', 'Dr. Althea', 'Medicube']) {
+  for (const brand of ['Anua', 'Dr. Althea']) {
     assert.equal(showcaseProducts.filter(p => p.brand === brand).length, 5);
   }
+  assert.equal(showcaseProducts.filter(p => p.brand === 'Medicube' && !p.category).length, 5);
+  const hair = showcaseProducts.filter(p => p.category === 'cabelos');
+  assert.equal(hair.length, 5);
+  assert.ok(hair.every(p => p.brand === 'Medicube'));
   for (const product of showcaseProducts) {
     assert.ok(product.name.length > 0);
     assert.ok(product.size.length > 0);
