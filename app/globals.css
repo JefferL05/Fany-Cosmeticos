@@ -356,3 +356,35 @@ button:disabled { opacity: .55; cursor: not-allowed; }
 .showcase-note { max-width: 1360px; margin: 36px auto 0; color: var(--muted); font-size: 13px; line-height: 1.6; }
 .showcase-note a { color: var(--rose-600); font-weight: 700; text-decoration: underline; }
 @media (max-width: 780px) { .showcase-grid { grid-template-columns: 1fr; } }
+
+/* Capa Veluna: lua e veludo, rosa suave com toque dourado. */
+.veluna-cover { position: relative; overflow: hidden; margin: 18px clamp(14px, 4vw, 56px) 8px; border-radius: 36px; padding: clamp(42px, 6vw, 78px) clamp(22px, 6vw, 84px); display: grid; grid-template-columns: 1.05fr .95fr; gap: clamp(24px, 5vw, 70px); align-items: center; color: #fff7f9; background: radial-gradient(1100px 520px at 85% -10%, rgba(232,197,138,.55), transparent 55%), radial-gradient(800px 500px at -10% 110%, rgba(255,214,224,.5), transparent 55%), linear-gradient(140deg, #5c3546 0%, #8a5468 42%, #c08a9b 78%, #e3b7c2 100%); box-shadow: 0 30px 70px rgba(92,53,70,.28); }
+.veluna-cover::before { content: ""; position: absolute; inset: 14px; border: 1px solid rgba(255,235,214,.45); border-radius: 26px; pointer-events: none; }
+.cover-moon { position: absolute; top: 26px; right: 34px; width: 74px; height: 74px; color: #f3d9a4; filter: drop-shadow(0 0 18px rgba(243,217,164,.65)); transform: rotate(18deg); }
+.cover-star { position: absolute; color: rgba(255,240,214,.9); font-size: 15px; }
+.star-a { top: 16%; left: 46%; }
+.star-b { top: 68%; left: 4%; font-size: 12px; }
+.star-c { bottom: 14%; right: 42%; font-size: 11px; }
+.cover-copy { position: relative; z-index: 2; }
+.cover-eyebrow { display: inline-block; padding: 7px 14px; border: 1px solid rgba(255,235,214,.55); border-radius: 999px; font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: #ffeedd; }
+.cover-title { margin: 16px 0 4px; font-family: var(--serif); font-size: clamp(72px, 10vw, 132px); line-height: .9; font-weight: 600; letter-spacing: -.02em; }
+.cover-phrase { margin: 8px 0 0; font-family: var(--serif); font-style: italic; font-size: clamp(24px, 3.4vw, 36px); line-height: 1.15; color: #ffe9d2; max-width: 520px; }
+.cover-sub { margin: 18px 0 0; max-width: 520px; font-size: 15.5px; line-height: 1.7; color: rgba(255,247,249,.92); }
+.cover-actions { margin-top: 28px; display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+.cover-cta { padding: 14px 24px; border-radius: 999px; background: #fff7f9; color: #7c4356; font-weight: 700; font-size: 14.5px; box-shadow: 0 14px 30px rgba(60,30,42,.3); }
+.cover-cta:hover { background: #ffeedd; }
+.cover-link { padding: 13px 20px; border-radius: 999px; border: 1px solid rgba(255,247,249,.65); color: #fff7f9; font-weight: 600; font-size: 14.5px; }
+.cover-handle { display: block; margin-top: 16px; font-size: 13px; letter-spacing: .06em; color: rgba(255,238,221,.9); }
+.cover-photos { position: relative; z-index: 2; display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; align-items: end; }
+.cover-photo { margin: 0; background: #fff; border-radius: 999px 999px 22px 22px; padding: 10px 10px 14px; box-shadow: 0 24px 44px rgba(60,30,42,.35); }
+.cover-photo img { display: block; width: 100%; aspect-ratio: 3 / 4; object-fit: contain; }
+.photo-left { transform: rotate(-4deg) translateY(14px); }
+.photo-center { transform: translateY(-12px); }
+.photo-right { transform: rotate(4deg) translateY(14px); }
+@media (max-width: 780px) {
+  .veluna-cover { grid-template-columns: 1fr; gap: 30px; padding: 40px 24px 44px; border-radius: 28px; text-align: left; }
+  .cover-moon { width: 52px; height: 52px; top: 20px; right: 22px; }
+  .cover-title { font-size: 76px; }
+  .cover-photos { max-width: 380px; }
+  .star-a { left: 8%; top: 8%; }
+}
