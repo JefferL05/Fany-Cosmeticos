@@ -15,8 +15,8 @@ export type ShowcaseProduct = {
   brand: string;
   name: string;
   size: string;
-  /** Preço de referência previsto, ainda não é preço de venda. */
-  referencePrice: number;
+  /** Preço de referência previsto; null quando ainda será confirmado. */
+  referencePrice: number | null;
   tagline: string;
   description: string;
   color: "cream" | "rose" | "berry";
@@ -30,7 +30,9 @@ export type ShowcaseProduct = {
 // vitrine. As abas são por marca, mais a aba Cabelos com a linha capilar
 // Rosemary PDRN da Medicube, conferida na StyleKorean em 21/12/2026:
 // shampoo US$ 26,90, condicionador US$ 26,90, sérum capilar US$ 21,00,
-// máscara US$ 31,90 e óleo US$ 23,90.
+// máscara US$ 31,90 e óleo US$ 23,90. Por decisão de Jefferson em
+// 21/12/2026, os capilares ficam sem preço na vitrine até a confirmação
+// no lançamento.
 export const showcaseProducts: ShowcaseProduct[] = [
   {
     id: "anua-heartleaf-77-toner",
@@ -202,7 +204,7 @@ export const showcaseProducts: ShowcaseProduct[] = [
     brand: "Medicube",
     name: "Rosemary PDRN Cooling Thickening Shampoo",
     size: "400 ml",
-    referencePrice: 189,
+    referencePrice: null,
     tagline: "Shampoo refrescante de alecrim para o cuidado diário do couro cabeludo",
     description: "Limpeza diária com sensação refrescante e frasco grande, o primeiro passo da linha capilar da Medicube.",
     color: "rose",
@@ -214,7 +216,7 @@ export const showcaseProducts: ShowcaseProduct[] = [
     brand: "Medicube",
     name: "Rosemary PDRN Hair & Scalp Conditioner",
     size: "250 ml",
-    referencePrice: 189,
+    referencePrice: null,
     tagline: "Condicionador da mesma linha para maciez depois da lavagem",
     description: "Segundo passo da rotina capilar, para desembaraçar e deixar os fios mais macios ao toque.",
     color: "cream",
@@ -226,7 +228,7 @@ export const showcaseProducts: ShowcaseProduct[] = [
     brand: "Medicube",
     name: "Rosemary PDRN Scalp Serum",
     size: "20 ml",
-    referencePrice: 149,
+    referencePrice: null,
     tagline: "Sérum concentrado para o cuidado do couro cabeludo",
     description: "Aplicador preciso para usar direto no couro cabeludo, como etapa de cuidado depois da lavagem.",
     color: "berry",
@@ -238,7 +240,7 @@ export const showcaseProducts: ShowcaseProduct[] = [
     brand: "Medicube",
     name: "Rosemary PDRN Damage Care Hair Mask",
     size: "200 ml",
-    referencePrice: 219,
+    referencePrice: null,
     tagline: "Máscara capilar para os dias de cuidado mais profundo",
     description: "Tratamento semanal para fios que pedem mais maciez e aparência cuidada depois de química ou calor.",
     color: "rose",
@@ -250,7 +252,7 @@ export const showcaseProducts: ShowcaseProduct[] = [
     brand: "Medicube",
     name: "Rosemary PDRN Silk Hair Oil",
     size: "100 ml",
-    referencePrice: 169,
+    referencePrice: null,
     tagline: "Óleo finalizador para brilho e toque sedoso",
     description: "Finalização leve para as pontas, com brilho e sensação de fios alinhados sem pesar.",
     color: "cream",

@@ -47,14 +47,28 @@ function ProductGrid({ products, onOpen }: { products: ShowcaseProduct[]; onOpen
             </h3>
             <p className="showcase-tagline">{product.tagline}</p>
             <p className="showcase-description">{product.description}</p>
-            <div className="price-row">
-              <strong>{money.format(product.referencePrice)}</strong>
-              <span className="showcase-price-note">preço previsto</span>
-            </div>
-            <span className="payment-copy">
-              Ainda não está à venda. Preço de referência, sujeito a
-              confirmação no lançamento.
-            </span>
+            {product.referencePrice === null ? (
+              <>
+                <div className="price-row">
+                  <strong>Preço a confirmar no lançamento</strong>
+                </div>
+                <span className="payment-copy">
+                  Ainda não está à venda. Entre para a lista de espera e
+                  seja avisada quando o preço for confirmado.
+                </span>
+              </>
+            ) : (
+              <>
+                <div className="price-row">
+                  <strong>{money.format(product.referencePrice)}</strong>
+                  <span className="showcase-price-note">preço previsto</span>
+                </div>
+                <span className="payment-copy">
+                  Ainda não está à venda. Preço de referência, sujeito a
+                  confirmação no lançamento.
+                </span>
+              </>
+            )}
             <a
               className="add-button showcase-cta"
               href={INSTAGRAM_URL}
@@ -176,8 +190,8 @@ export function ShowcaseSection() {
             <p>
               O destaque da linha capilar da Medicube: limpeza diária com
               sensação refrescante de alecrim e frasco grande para render
-              na rotina da família. Preço previsto de{" "}
-              {money.format(shampoo.referencePrice)}, ainda não está à venda.
+              na rotina da família. Preço a confirmar no lançamento,
+              ainda não está à venda.
             </p>
             <h4>Indicado para quem busca</h4>
             <div className="hair-chips">
