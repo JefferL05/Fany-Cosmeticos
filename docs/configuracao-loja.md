@@ -3,7 +3,7 @@
 ## Estado atual
 
 - Catálogo e checkout demonstrativos; o pagamento usa somente o link sandbox do Mercado Pago.
-- Site URL do Supabase: `https://fany-cosmeticos.vercel.app`.
+- Site URL do Supabase: `https://velunacosmeticos.vercel.app`.
 - Migrações de integrações e correção da marca aplicadas ao projeto `ylcoubtyvfnoqmwkkmcn`.
 - A instalação remota registra `store_foundation` como `20260920134922`; o arquivo original do repositório usa `20260920134549`. Comparar os schemas e reconciliar esse histórico antes de usar `supabase db push` automaticamente; não reaplicar a fundação em um banco existente.
 - Cotações por estado são demonstrações, não cotações dos Correios.
