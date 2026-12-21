@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { ProductPresentation } from "@/components/ProductPresentation";
 import {
   INSTAGRAM_HANDLE,
   INSTAGRAM_URL,
@@ -15,12 +16,18 @@ const money = new Intl.NumberFormat("pt-BR", {
   maximumFractionDigits: 0,
 });
 
-function ProductGrid({ products }: { products: ShowcaseProduct[] }) {
+function ProductGrid({ products, onOpen }: { products: ShowcaseProduct[]; onOpen: (product: ShowcaseProduct) => void }) {
   return (
     <div className="product-grid showcase-grid">
       {products.map((product) => (
         <article className="product-card" key={product.id}>
-          <div className={`product-visual ${product.color} showcase-visual`}>
+          <button
+            type="button"
+            className={`product-visual ${product.color} showcase-visual showcase-open`}
+            data-open-id={product.id}
+            onClick={() => onOpen(product)}
+            aria-label={`Ver apresentação de ${product.brand} ${product.name}`}
+          >
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               className="showcase-photo"
@@ -29,11 +36,14 @@ function ProductGrid({ products }: { products: ShowcaseProduct[] }) {
               loading="lazy"
             />
             <span className="product-badge">Em breve</span>
-          </div>
+            <span className="showcase-open-hint">Ver apresentação</span>
+          </button>
           <div className="product-copy">
             <span className="product-brand">{product.brand}</span>
             <h3 className="showcase-title">
-              {product.name} <small>· {product.size}</small>
+              <button type="button" className="showcase-title-button" onClick={() => onOpen(product)}>
+                {product.name} <small>· {product.size}</small>
+              </button>
             </h3>
             <p className="showcase-tagline">{product.tagline}</p>
             <p className="showcase-description">{product.description}</p>
@@ -148,6 +158,20 @@ function HairFeature() {
 // Vitrine "em breve" com abas por categoria, sem botão de comprar.
 export function ShowcaseSection() {
   const [tab, setTab] = useState<"skincare" | "cabelos">("skincare");
+  const [selected, setSelected] = useState<ShowcaseProduct | null>(null);
+  const lastTrigger = useRef<string | null>(null);
+  function openProduct(product: ShowcaseProduct) {
+    lastTrigger.current = product.id;
+    setSelected(product);
+  }
+  function closeProduct() {
+    setSelected(null);
+    requestAnimationFrame(() => {
+      document
+        .querySelector<HTMLElement>(`[data-open-id="${lastTrigger.current}"]`)
+        ?.focus({ preventScroll: true });
+    });
+  }
   useEffect(() => {
     if (window.location.hash === "#cabelos") setTab("cabelos");
   }, []);
@@ -193,12 +217,16 @@ export function ShowcaseSection() {
       </div>
 
       {tab === "skincare" ? (
-        <ProductGrid products={showcaseProducts} />
+        <ProductGrid products={showcaseProducts} onOpen={openProduct} />
       ) : (
         <>
           <HairFeature />
-          <ProductGrid products={hairProducts} />
+          <ProductGrid products={hairProducts} onOpen={openProduct} />
         </>
+      )}
+
+      {selected && (
+        <ProductPresentation product={selected} onClose={closeProduct} />
       )}
 
       <p className="showcase-note">

@@ -56,3 +56,23 @@ test('aba cabelos tem 4 capilares coreanos com preços previstos', async () => {
     assert.doesNotMatch(`${product.tagline} ${product.description}`, /—|–/);
   }
 });
+
+test('todos os produtos têm apresentação com slides, sem travessão', async () => {
+  const { presentations, hairProducts } = await import('../lib/vitrine.ts');
+  for (const product of [...showcaseProducts, ...hairProducts]) {
+    const data = presentations[product.id];
+    assert.ok(data, `apresentação de ${product.id}`);
+    assert.ok(data.benefits.length >= 3);
+    assert.ok(data.routine.length >= 3);
+    assert.ok(data.faq.length >= 2);
+    const text = JSON.stringify(data);
+    assert.doesNotMatch(text, /—|–/);
+    assert.doesNotMatch(text, /comprar agora|adicionar ao carrinho/i);
+  }
+  const component = readFileSync(new URL('../components/ProductPresentation.tsx', import.meta.url), 'utf8');
+  assert.match(component, /presentation-track/);
+  assert.match(component, /Avise-me no lançamento/);
+  assert.doesNotMatch(component, /Adicionar ao carrinho|Finalizar compra/);
+  const css = readFileSync(new URL('../app/globals.css', import.meta.url), 'utf8');
+  assert.match(css, /scroll-snap-type: x mandatory/);
+});
