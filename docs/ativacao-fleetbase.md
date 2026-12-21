@@ -4,7 +4,7 @@ Roteiro na ordem segura. Contexto e arquitetura em
 [docs/fleetbase.md](fleetbase.md). Estado em 18/12/2026: código no
 [PR #3](https://github.com/JefferL05/Fany-Cosmeticos/pull/3) (CI verde, não
 mergeado), integração desligada, loja no ar em
-https://fany-cosmeticos.vercel.app.
+https://velunacosmeticos.vercel.app.
 
 Regra de ouro: **banco primeiro, frontend depois**. Se a Vercel publica a
 `main` automaticamente, mergear o PR antes da migração quebra o checkout
