@@ -149,3 +149,57 @@ export const showcaseProducts: ShowcaseProduct[] = [
     image: "/produtos/cosrx-acne-patch.svg",
   },
 ];
+
+// Aba Cabelos (pedido de 20/12/2026): capilares coreanos reais conferidos
+// na StyleKorean em 20/12/2026, preços previstos na mesma lógica da vitrine.
+// Estrutura inspirada em páginas de produto capilar, textos originais Veluna.
+export const hairProducts: ShowcaseProduct[] = [
+  {
+    id: "elizavecca-cer100-shampoo",
+    brand: "Elizavecca",
+    name: "CER-100 Collagen Coating Hair Muscle Tornado Shampoo",
+    size: "500 ml",
+    referencePrice: 149,
+    tagline: "Shampoo coreano de colágeno para a lavagem de todos os dias",
+    description:
+      "Limpeza com sensação refrescante e cuidado com os fios no mesmo passo. Frasco grande, pensado para render na rotina da família.",
+    color: "cream",
+    image: "/produtos/elizavecca-cer100-shampoo.svg",
+  },
+  {
+    id: "elizavecca-cer100-essence",
+    brand: "Elizavecca",
+    name: "CER-100 Collagen Coating Hair Muscle Essence",
+    size: "150 ml",
+    referencePrice: 119,
+    tagline: "Essência sem enxágue para maciez e brilho depois do banho",
+    description:
+      "Poucas gotas no comprimento e nas pontas para deixar o fio mais alinhado e fácil de pentear, sem pesar.",
+    color: "rose",
+    image: "/produtos/elizavecca-cer100-essence.svg",
+  },
+  {
+    id: "elizavecca-cer100-curl-cream",
+    brand: "Elizavecca",
+    name: "CER-100 Collagen Coating Hair Muscle Curl Cream",
+    size: "120 ml",
+    referencePrice: 99,
+    tagline: "Creme para definir cachos com leveza",
+    description:
+      "Finalizador para quem usa o cabelo cacheado ou ondulado e quer definição com toque macio no dia a dia.",
+    color: "berry",
+    image: "/produtos/elizavecca-cer100-curl-cream.svg",
+  },
+  {
+    id: "elizavecca-cer100-essence-oil",
+    brand: "Elizavecca",
+    name: "Hair Muscle Essence Oil",
+    size: "100 ml",
+    referencePrice: 109,
+    tagline: "Óleo finalizador para pontas secas e frizz",
+    description:
+      "Óleo leve para selar as pontas depois da escova ou no cabelo seco, com brilho sem sensação oleosa.",
+    color: "cream",
+    image: "/produtos/elizavecca-cer100-essence-oil.svg",
+  },
+];

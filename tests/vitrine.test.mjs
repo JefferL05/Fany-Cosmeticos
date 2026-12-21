@@ -44,3 +44,15 @@ test('carrinho e checkout não são renderizados no modo vitrine', () => {
   assert.match(storefront, /\{!SHOWCASE_MODE && checkoutOpen && <CheckoutModal/);
   assert.match(storefront, /if \(SHOWCASE_MODE\) return;/);
 });
+
+test('aba cabelos tem 4 capilares coreanos com preços previstos', async () => {
+  const { hairProducts } = await import('../lib/vitrine.ts');
+  assert.deepEqual(
+    hairProducts.map(p => [p.brand, p.referencePrice]),
+    [['Elizavecca', 149], ['Elizavecca', 119], ['Elizavecca', 99], ['Elizavecca', 109]],
+  );
+  for (const product of hairProducts) {
+    assert.match(product.image, /^\/produtos\/.+\.svg$/);
+    assert.doesNotMatch(`${product.tagline} ${product.description}`, /—|–/);
+  }
+});
