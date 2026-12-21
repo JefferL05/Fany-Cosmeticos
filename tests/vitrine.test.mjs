@@ -8,34 +8,24 @@ test('vitrine ligada: vendas pausadas até a retomada', () => {
   assert.equal(INSTAGRAM_HANDLE, '@velunacosmeticos');
 });
 
-test('vitrine tem os 10 coreanos com preços previstos', () => {
+test('vitrine só com Anua, Dr. Althea e Medicube', () => {
+  assert.equal(showcaseProducts.length, 15);
   assert.deepEqual(
-    showcaseProducts.map(p => [p.brand, p.referencePrice]),
-    [
-      ['Beauty of Joseon', 179],
-      ['COSRX', 189],
-      ['Rom&nd', 99],
-      ['SKIN1004', 119],
-      ['COSRX', 109],
-      ['Beauty of Joseon', 179],
-      ['Anua', 139],
-      ['TIRTIR', 189],
-      ['Anua', 159],
-      ['COSRX', 39],
-    ],
+    [...new Set(showcaseProducts.map(p => p.brand))].sort(),
+    ['Anua', 'Dr. Althea', 'Medicube'],
   );
+  for (const brand of ['Anua', 'Dr. Althea', 'Medicube']) {
+    assert.equal(showcaseProducts.filter(p => p.brand === brand).length, 5);
+  }
   for (const product of showcaseProducts) {
     assert.ok(product.name.length > 0);
     assert.ok(product.size.length > 0);
-    // Vitrine não carrega campos de venda (estoque, pix, parcelas).
+    assert.ok(product.referencePrice > 0);
     assert.equal('stock' in product, false);
     assert.equal('pixPrice' in product, false);
-    assert.match(product.image, /^(https:\/\/.+\.jpe?g(\?.*)?|\/produtos\/.+\.svg)$/);
-    // Textos da marca sem travessão.
+    assert.match(product.image, /^\/produtos\/.+\.svg$/);
     assert.doesNotMatch(`${product.tagline} ${product.description}`, /—|–/);
   }
-  const cushion = showcaseProducts.find(p => p.id === 'tirtir-mask-fit-red-cushion');
-  assert.match(cushion.description, /tom será escolhido no lançamento/);
 });
 
 test('carrinho e checkout não são renderizados no modo vitrine', () => {
@@ -45,21 +35,10 @@ test('carrinho e checkout não são renderizados no modo vitrine', () => {
   assert.match(storefront, /if \(SHOWCASE_MODE\) return;/);
 });
 
-test('aba cabelos tem 4 capilares coreanos com preços previstos', async () => {
-  const { hairProducts } = await import('../lib/vitrine.ts');
-  assert.deepEqual(
-    hairProducts.map(p => [p.brand, p.referencePrice]),
-    [['Elizavecca', 149], ['Elizavecca', 119], ['Elizavecca', 99], ['Elizavecca', 109]],
-  );
-  for (const product of hairProducts) {
-    assert.match(product.image, /^\/produtos\/.+\.svg$/);
-    assert.doesNotMatch(`${product.tagline} ${product.description}`, /—|–/);
-  }
-});
 
 test('todos os produtos têm apresentação com slides, sem travessão', async () => {
-  const { presentations, hairProducts } = await import('../lib/vitrine.ts');
-  for (const product of [...showcaseProducts, ...hairProducts]) {
+  const { presentations } = await import('../lib/vitrine.ts');
+  for (const product of showcaseProducts) {
     const data = presentations[product.id];
     assert.ok(data, `apresentação de ${product.id}`);
     assert.ok(data.benefits.length >= 3);

@@ -5,7 +5,7 @@ import { ProductPresentation } from "@/components/ProductPresentation";
 import {
   INSTAGRAM_HANDLE,
   INSTAGRAM_URL,
-  hairProducts,
+  showcaseBrands,
   showcaseProducts,
   type ShowcaseProduct,
 } from "@/lib/vitrine";
@@ -70,94 +70,9 @@ function ProductGrid({ products, onOpen }: { products: ShowcaseProduct[]; onOpen
   );
 }
 
-// Destaque capilar no padrão de página de produto: selos, chips de
-// benefício, diferenciais e perguntas frequentes. Textos originais Veluna.
-function HairFeature() {
-  const shampoo = hairProducts[0];
-  return (
-    <div className="hair-feature">
-      <div className="hair-feature-photo">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={shampoo.image} alt={`${shampoo.brand} ${shampoo.name}`} />
-        <span className="product-badge">Em breve</span>
-      </div>
-      <div className="hair-feature-copy">
-        <div className="hair-seals">
-          <span>Coreano original</span>
-          <span>Uso diário</span>
-          <span>Frasco grande</span>
-          <span>Para a família</span>
-        </div>
-        <span className="product-brand">Cabelos · {shampoo.brand}</span>
-        <h3>
-          Shampoo CER-100 de colágeno <small>{shampoo.size}</small>
-        </h3>
-        <div className="price-row">
-          <strong>{money.format(shampoo.referencePrice)}</strong>
-          <span className="showcase-price-note">preço previsto</span>
-        </div>
-        <p>
-          O primeiro capilar da Veluna: shampoo coreano com colágeno e
-          queratina na fórmula, limpeza com sensação refrescante e um
-          frasco generoso para a rotina de todos os dias.
-        </p>
-        <h4>Indicado para quem busca</h4>
-        <div className="hair-chips">
-          <span>Limpeza sem ressecar</span>
-          <span>Maciez no toque</span>
-          <span>Brilho natural</span>
-          <span>Fios mais alinhados</span>
-          <span>Rotina simples</span>
-        </div>
-        <h4>O que esse produto oferece</h4>
-        <ul className="hair-points">
-          <li>Colágeno e queratina hidrolisados na fórmula</li>
-          <li>Sensação refrescante durante a lavagem</li>
-          <li>500 ml para render por semanas de uso</li>
-          <li>Combina com a essência e o óleo da mesma linha</li>
-        </ul>
-        <a
-          className="add-button showcase-cta hair-cta"
-          href={INSTAGRAM_URL}
-          target="_blank"
-          rel="noreferrer"
-        >
-          Avise-me no lançamento
-        </a>
-        <div className="hair-faq">
-          <details>
-            <summary>Para quem é esse shampoo?</summary>
-            <p>
-              Para quem quer uma lavagem diária com cuidado extra com os
-              fios, em especial cabelos que pedem maciez e alinhamento.
-              Como todo cosmético, o resultado varia de pessoa para pessoa.
-            </p>
-          </details>
-          <details>
-            <summary>Como usa?</summary>
-            <p>
-              Aplique no cabelo molhado, massageie o couro cabeludo e o
-              comprimento com calma e enxágue bem com água morna. Depois,
-              se quiser, finalize com a essência ou o óleo da linha.
-            </p>
-          </details>
-          <details>
-            <summary>Quando chega na Veluna?</summary>
-            <p>
-              Estamos preparando a loja com calma e ele faz parte da
-              primeira leva capilar. Entre para a lista de espera no
-              Instagram {INSTAGRAM_HANDLE} e seja avisada no lançamento.
-            </p>
-          </details>
-        </div>
-      </div>
-    </div>
-  );
-}
-
 // Vitrine "em breve" com abas por categoria, sem botão de comprar.
 export function ShowcaseSection() {
-  const [tab, setTab] = useState<"skincare" | "cabelos">("skincare");
+  const [tab, setTab] = useState<string>("Anua");
   const [selected, setSelected] = useState<ShowcaseProduct | null>(null);
   const lastTrigger = useRef<string | null>(null);
   function openProduct(product: ShowcaseProduct) {
@@ -173,57 +88,57 @@ export function ShowcaseSection() {
     });
   }
   useEffect(() => {
-    if (window.location.hash === "#cabelos") setTab("cabelos");
+    const hash = window.location.hash.replace("#", "");
+    const brand = showcaseBrands.find(
+      (b) => b.toLowerCase().replace(/[^a-z]/g, "") === hash,
+    );
+    if (brand) setTab(brand);
   }, []);
+  const brandImages: Record<string, string> = {
+    Anua: "/produtos/anua-heartleaf-77-toner.svg",
+    "Dr. Althea": "/produtos/dr-althea-345-relief-cream.svg",
+    Medicube: "/produtos/medicube-collagen-night-mask.svg",
+  };
   return (
     <section className="catalog showcase" id="vitrine">
       <div className="section-heading">
         <div>
           <span className="eyebrow">Chegando em breve</span>
-          <h2>Os primeiros coreanos da Veluna</h2>
+          <h2>Três marcas coreanas, escolhidas com calma</h2>
         </div>
         <p>
-          Estamos preparando a loja com calma. Estes são os produtos que vão
-          abrir a vitrine. Ainda não estão à venda. Entre para a lista de
-          espera no Instagram e seja avisada no lançamento.
+          A Veluna trabalha só com Anua, Dr. Althea e Medicube, marcas
+          coreanas originais que a gente escolheu a dedo. Ainda não estão à
+          venda. Entre para a lista de espera no Instagram e seja avisada
+          no lançamento.
         </p>
       </div>
 
-      <div className="category-cards" role="tablist" aria-label="Categorias da vitrine">
-        <button
-          type="button"
-          role="tab"
-          aria-selected={tab === "skincare"}
-          className={tab === "skincare" ? "category-card active" : "category-card"}
-          onClick={() => setTab("skincare")}
-        >
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/produtos/beauty-of-joseon-glow-serum.svg" alt="" />
-          <strong>Skincare coreano</strong>
-          <span>10 produtos em breve</span>
-        </button>
-        <button
-          type="button"
-          role="tab"
-          aria-selected={tab === "cabelos"}
-          className={tab === "cabelos" ? "category-card active" : "category-card"}
-          onClick={() => setTab("cabelos")}
-        >
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/produtos/elizavecca-cer100-shampoo.svg" alt="" />
-          <strong>Cabelos</strong>
-          <span>Shampoo e cuidados em breve</span>
-        </button>
+      <div className="category-cards" role="tablist" aria-label="Marcas da vitrine">
+        {showcaseBrands.map((brand) => (
+          <button
+            key={brand}
+            type="button"
+            role="tab"
+            aria-selected={tab === brand}
+            className={tab === brand ? "category-card active" : "category-card"}
+            onClick={() => setTab(brand)}
+          >
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={brandImages[brand]} alt="" />
+            <strong>{brand}</strong>
+            <span>
+              {showcaseProducts.filter((p) => p.brand === brand).length}{" "}
+              produtos em breve
+            </span>
+          </button>
+        ))}
       </div>
 
-      {tab === "skincare" ? (
-        <ProductGrid products={showcaseProducts} onOpen={openProduct} />
-      ) : (
-        <>
-          <HairFeature />
-          <ProductGrid products={hairProducts} onOpen={openProduct} />
-        </>
-      )}
+      <ProductGrid
+        products={showcaseProducts.filter((p) => p.brand === tab)}
+        onOpen={openProduct}
+      />
 
       {selected && (
         <ProductPresentation product={selected} onClose={closeProduct} />
