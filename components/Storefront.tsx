@@ -12,7 +12,7 @@ import { loadProducts } from "@/lib/catalog";
 import { AccountPanel } from "./AccountPanel";
 import { InventoryPanel } from "./InventoryPanel";
 import { OrdersPanel } from "./OrdersPanel";
-import { SHOWCASE_MODE } from "@/lib/vitrine";
+import { INSTAGRAM_URL, SHOWCASE_MODE } from "@/lib/vitrine";
 import { ShowcaseSection } from "./ShowcaseSection";
 import { VelunaCover } from "./VelunaCover";
 
@@ -105,7 +105,7 @@ export function Storefront() {
 
   return <>
     {SHOWCASE_MODE ? <div className="announcement">Vitrine em preparação · Produtos coreanos chegando em breve · Vendas ainda não abertas</div> : <div className="announcement">Loja em preparação · Catálogo demonstrativo · Nenhuma cobrança será realizada</div>}
-    <header className="site-header"><a className="brand" href="#top" aria-label="Veluna, início"><strong>Veluna</strong><span>COSMÉTICOS</span></a>{SHOWCASE_MODE ? <nav><a href="#vitrine">Em breve</a><a href="#ritual">Seu ritual</a></nav> : <nav><a href="#catalogo">Novidades</a><a href="#catalogo">Skincare</a><a href="#catalogo">Maquiagem</a><a href="#ritual">Seu ritual</a></nav>}<div className="account-actions" role="group" aria-label="Acesso à conta">{isAdmin && <button onClick={() => setAdminOpen(true)}>Administrar</button>}{signedIn ? <button onClick={() => { void supabase.auth.signOut(); }}>Sair</button> : <button onClick={() => setAccountOpen(true)}>Entrar</button>}</div>{!SHOWCASE_MODE && <div className="header-actions"><label className="search-box"><span>⌕</span><input value={query} onChange={e => setQuery(e.target.value)} placeholder="Buscar seu cuidado" aria-label="Buscar produtos" /></label><button className="cart-button" onClick={() => setCartOpen(true)} aria-label={`Carrinho com ${count} itens`}>Sacola <span>{count}</span></button></div>}</header>
+    <header className="site-header"><a className="brand" href="#top" aria-label="Veluna, início"><strong>Veluna</strong><span>COSMÉTICOS</span></a>{SHOWCASE_MODE ? <nav><a href="#vitrine">Em breve</a><a href="#ritual">Seu ritual</a></nav> : <nav><a href="#catalogo">Novidades</a><a href="#catalogo">Skincare</a><a href="#catalogo">Maquiagem</a><a href="#ritual">Seu ritual</a></nav>}<div className="account-actions" role="group" aria-label="Acesso à conta">{isAdmin && <button onClick={() => setAdminOpen(true)}>Administrar</button>}{signedIn ? <button onClick={() => { void supabase.auth.signOut(); }}>Sair</button> : SHOWCASE_MODE ? <a className="waitlist-cta" href={INSTAGRAM_URL} target="_blank" rel="noreferrer">Lista de espera</a> : <button onClick={() => setAccountOpen(true)}>Entrar</button>}</div>{!SHOWCASE_MODE && <div className="header-actions"><label className="search-box"><span>⌕</span><input value={query} onChange={e => setQuery(e.target.value)} placeholder="Buscar seu cuidado" aria-label="Buscar produtos" /></label><button className="cart-button" onClick={() => setCartOpen(true)} aria-label={`Carrinho com ${count} itens`}>Sacola <span>{count}</span></button></div>}</header>
 
     {signedIn && <div className="customer-toolbar"><button className="secondary-button" onClick={() => setOrdersOpen(true)}>Meus pedidos</button></div>}
     <main id="top">

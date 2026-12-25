@@ -14,20 +14,12 @@ export function VelunaCover() {
 
       <div className="cover-copy">
         <span className="cover-eyebrow">Beleza coreana original</span>
-        <h1 className="cover-title">Veluna</h1>
-        <p className="cover-phrase">Cuidar de você, de verdade, em cada detalhe.</p>
+        <h1 className="cover-phrase">Cuidar de você, de verdade, em cada detalhe.</h1>
         <p className="cover-sub">
           Uma curadoria calma dos coreanos mais amados, escolhidos um a um
           para a sua rotina. A loja ainda está nascendo. Entre para a lista
           de espera e saiba primeiro quando abrir.
         </p>
-        <div className="cover-actions">
-          <a className="cover-cta" href={INSTAGRAM_URL} target="_blank" rel="noreferrer">
-            Lista de espera no Instagram
-          </a>
-          <a className="cover-link" href="#vitrine">Ver os produtos em breve</a>
-        </div>
-        <span className="cover-handle">{INSTAGRAM_HANDLE}</span>
       </div>
 
       <div className="cover-photos" aria-hidden="true">
@@ -43,6 +35,16 @@ export function VelunaCover() {
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src="/produtos/medicube-collagen-night-mask.svg" alt="" />
         </figure>
+      </div>
+
+      <div className="cover-bottom">
+        <div className="cover-actions">
+          <a className="cover-cta" href={INSTAGRAM_URL} target="_blank" rel="noreferrer">
+            Lista de espera no Instagram
+          </a>
+          <a className="cover-link" href="#vitrine">Ver os produtos em breve</a>
+        </div>
+        <span className="cover-handle">{INSTAGRAM_HANDLE}</span>
       </div>
     </section>
   );
