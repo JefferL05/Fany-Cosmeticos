@@ -468,3 +468,27 @@ button:disabled { opacity: .55; cursor: not-allowed; }
   .presentation-slide { min-height: 520px; }
   .presentation-arrow { display: none; }
 }
+
+/* Consertos de design 25/12/2026: cabeçalho numa linha e hero curto. */
+.site-header { flex-wrap: nowrap; min-height: 0; height: 64px; padding-block: 0; }
+.site-header .account-actions { margin-left: auto; order: 0; flex-basis: auto; }
+.waitlist-cta { display: inline-flex; align-items: center; min-height: 2.75rem; padding: .5rem 1rem; border: 1px solid var(--rose-600); border-radius: 999px; background: var(--rose-600); color: #fff; font-size: .875rem; font-weight: 700; white-space: nowrap; }
+.veluna-cover { grid-template-areas: "copy photos" "bottom photos"; row-gap: 18px; }
+.cover-copy { grid-area: copy; }
+.cover-photos { grid-area: photos; }
+.cover-bottom { grid-area: bottom; position: relative; z-index: 2; }
+.cover-bottom .cover-actions { margin-top: 0; }
+.cover-phrase { font-size: clamp(30px, 4vw, 46px); }
+@media (max-width: 780px) {
+  .site-header { height: 56px; padding: 0 14px; gap: 10px; }
+  .brand { min-width: 0; }
+  .brand strong { font-size: 25px; }
+  .veluna-cover { grid-template-areas: "copy" "photos" "bottom"; gap: 16px; margin: 12px 12px 8px; padding: 26px 20px 24px; }
+  .cover-phrase { font-size: 30px; margin-top: 12px; }
+  .cover-sub { margin-top: 10px; font-size: 14.5px; line-height: 1.55; }
+  .cover-photos { max-width: 300px; gap: 10px; }
+  .cover-photo { padding: 8px 8px 10px; }
+  .photo-left, .photo-right { transform: none; }
+  .photo-center { transform: none; }
+  .cover-moon { width: 40px; height: 40px; top: 16px; right: 18px; }
+}
