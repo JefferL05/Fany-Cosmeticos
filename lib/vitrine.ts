@@ -4,6 +4,8 @@
 //
 // Para reabrir as vendas (ex.: depois da retomada prevista para 05/01/2027),
 // basta trocar para false. Nada foi apagado: a flag só oculta o fluxo de compra.
+import { showcaseNewProducts } from "./vitrine-novos.ts";
+
 export const SHOWCASE_MODE = true;
 
 // Rebranding para Veluna aprovado em 20/12/2026.
@@ -22,7 +24,20 @@ export type ShowcaseProduct = {
   color: "cream" | "rose" | "berry";
   image: string;
   category?: "cabelos";
+  /** Catálogo dentro da marca, para não ficar tudo junto. */
+  group?: string;
+  sourceUrl?: string;
 };
+
+export const catalogGroups = [
+  "Limpeza",
+  "Tônicos e essências",
+  "Séruns e ampolas",
+  "Cremes e hidratantes",
+  "Protetor solar",
+  "Máscaras e pads",
+  "Cabelos",
+] as const;
 
 // Catálogo reformulado em 20/12/2026 por decisão de Jefferson: só três
 // marcas, Dr. Althea, Anua e Medicube. Produtos reais conferidos na
@@ -33,7 +48,7 @@ export type ShowcaseProduct = {
 // máscara US$ 31,90 e óleo US$ 23,90. Por decisão de Jefferson em
 // 21/12/2026, os capilares ficam sem preço na vitrine até a confirmação
 // no lançamento.
-export const showcaseProducts: ShowcaseProduct[] = [
+const baseShowcaseProducts: ShowcaseProduct[] = [
   {
     id: "anua-heartleaf-77-toner",
     brand: "Anua",
@@ -261,6 +276,35 @@ export const showcaseProducts: ShowcaseProduct[] = [
   },
 ];
 
+// 20 produtos originais + 100 novos aprovados em 01/01/2027.
+export const showcaseProducts: ShowcaseProduct[] = [
+  ...baseShowcaseProducts,
+  ...showcaseNewProducts,
+];
+
+const baseGroups: Record<string, string> = {
+  "anua-heartleaf-77-toner": "Tônicos e essências",
+  "anua-cleansing-oil": "Limpeza",
+  "anua-niacinamide-txa-serum": "Séruns e ampolas",
+  "anua-heartleaf-cleansing-foam": "Limpeza",
+  "anua-heartleaf-70-cream": "Cremes e hidratantes",
+  "dr-althea-345-relief-cream": "Cremes e hidratantes",
+  "dr-althea-147-barrier-cream": "Cremes e hidratantes",
+  "dr-althea-345-cream-mist": "Tônicos e essências",
+  "dr-althea-cleansing-balm": "Limpeza",
+  "dr-althea-retinol-serum": "Séruns e ampolas",
+  "medicube-zero-pore-pad": "Máscaras e pads",
+  "medicube-collagen-night-mask": "Máscaras e pads",
+  "medicube-deep-vita-c-cream": "Cremes e hidratantes",
+  "medicube-pdrn-pink-serum": "Séruns e ampolas",
+  "medicube-collagen-jelly-cream": "Cremes e hidratantes",
+};
+
+export function productGroup(product: ShowcaseProduct): string {
+  if (product.category === "cabelos") return "Cabelos";
+  return product.group ?? baseGroups[product.id] ?? "Cremes e hidratantes";
+}
+
 export const showcaseBrands = ["Anua", "Dr. Althea", "Medicube"] as const;
 
 export type ProductPresentation = {
@@ -279,7 +323,7 @@ const comingSoonFaq = {
     "Estamos preparando a loja com calma e este produto faz parte da primeira leva. Entre para a lista de espera no Instagram @velunacosmeticos e seja avisada no lançamento.",
 };
 
-export const presentations: Record<string, ProductPresentation> = {
+const manualPresentations: Record<string, ProductPresentation> = {
   "anua-heartleaf-77-toner": {
     seals: ["Coreano original", "Anua", "Em breve na Veluna"],
     audience: "Para quem quer preparar a pele logo depois da limpeza, com um tônico aquoso de grande volume para uso diário.",
@@ -522,3 +566,72 @@ export const presentations: Record<string, ProductPresentation> = {
     ],
   },
 };
+
+const groupRoutine: Record<string, { audience: string; benefits: string[]; routine: string[]; faq: string }> = {
+  Limpeza: {
+    audience: "Para quem quer limpar a pele com calma no começo e no fim do dia, sem esfregar o rosto.",
+    benefits: ["Limpeza diária", "Prepara a rotina", "Uso com calma", "Coreano original"],
+    routine: ["Molhe o rosto", "Aplique com as mãos", "Massageie de leve", "Enxágue e siga com o tônico"],
+    faq: "Use de manhã e à noite. À noite, se usar maquiagem ou protetor, ele pode ser o segundo passo da limpeza dupla.",
+  },
+  "Tônicos e essências": {
+    audience: "Para quem quer preparar a pele logo depois da limpeza, com um passo aquoso e leve.",
+    benefits: ["Prepara a pele", "Textura leve", "Uso diário", "Coreano original"],
+    routine: ["Limpe a pele", "Aplique com as mãos ou algodão", "Pressione de leve", "Siga com sérum e hidratante"],
+    faq: "Ele entra logo depois da limpeza e antes do sérum, de manhã e à noite.",
+  },
+  "Séruns e ampolas": {
+    audience: "Para quem quer uma etapa de tratamento concentrada dentro da rotina, com poucas gotas por vez.",
+    benefits: ["Etapa de tratamento", "Poucas gotas rendem", "Uso com constância", "Coreano original"],
+    routine: ["Limpe e tonifique a pele", "Aplique poucas gotas", "Espalhe sem esfregar", "Finalize com hidratante"],
+    faq: "Comece uma vez ao dia e observe a sua pele. De manhã, finalize sempre com protetor solar.",
+  },
+  "Cremes e hidratantes": {
+    audience: "Para quem quer fechar a rotina com hidratação e sensação de conforto na pele.",
+    benefits: ["Hidratação diária", "Sensação de conforto", "Fecha a rotina", "Coreano original"],
+    routine: ["Limpe e tonifique a pele", "Aplique o sérum se usar", "Espalhe o creme pelo rosto", "De manhã, finalize com protetor"],
+    faq: "Ele entra depois do sérum. De manhã, o protetor solar vai por cima dele.",
+  },
+  "Protetor solar": {
+    audience: "Para quem quer proteger a pele todos os dias, como último passo da rotina da manhã.",
+    benefits: ["Proteção diária", "Fecha a manhã", "Antes da maquiagem", "Coreano original"],
+    routine: ["Faça a rotina da manhã", "Aplique como último passo", "Espalhe por todo o rosto", "Reaplique ao longo do dia"],
+    faq: "Use todos os dias pela manhã e reaplique quando ficar muito tempo ao sol.",
+  },
+  "Máscaras e pads": {
+    audience: "Para quem quer um cuidado extra em formato prático, sem complicar a rotina da semana.",
+    benefits: ["Formato prático", "Cuidado extra", "Ritual coreano", "Coreano original"],
+    routine: ["Limpe a pele", "Aplique como indica a embalagem", "Aguarde o tempo de uso", "Finalize com hidratante"],
+    faq: "A proposta é usar algumas vezes por semana, como cuidado extra dentro da rotina.",
+  },
+  Cabelos: {
+    audience: "Para quem quer cuidar dos cabelos com a linha capilar coreana da Veluna.",
+    benefits: ["Cuidado capilar", "Rotina simples", "Uso com calma", "Coreano original"],
+    routine: ["Siga a ordem da linha", "Aplique como indica a embalagem", "Massageie de leve", "Enxágue se o rótulo pedir"],
+    faq: "Siga as orientações do rótulo quando o produto chegar e ajuste à resposta dos seus fios.",
+  },
+};
+
+function generatedPresentation(product: ShowcaseProduct): ProductPresentation {
+  const group = product.category === "cabelos" ? "Cabelos" : product.group ?? "Cremes e hidratantes";
+  const data = groupRoutine[group] ?? groupRoutine["Cremes e hidratantes"];
+  return {
+    seals: ["Coreano original", product.brand, group, "Em breve na Veluna"],
+    audience: data.audience,
+    benefits: data.benefits,
+    routineTitle: "Como entra na rotina",
+    routine: data.routine,
+    highlights: [`${product.name} ${product.size}`, `Catálogo ${group}`, `${product.brand} original`],
+    faq: [
+      { question: "Como usa?", answer: data.faq },
+      comingSoonFaq,
+    ],
+  };
+}
+
+export const presentations: Record<string, ProductPresentation> = Object.fromEntries(
+  showcaseProducts.map((product) => [
+    product.id,
+    manualPresentations[product.id] ?? generatedPresentation(product),
+  ]),
+);
