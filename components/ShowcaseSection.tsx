@@ -5,6 +5,8 @@ import { ProductPresentation } from "@/components/ProductPresentation";
 import {
   INSTAGRAM_HANDLE,
   INSTAGRAM_URL,
+  catalogGroups,
+  productGroup,
   showcaseBrands,
   showcaseProducts,
   type ShowcaseProduct,
@@ -87,6 +89,7 @@ function ProductGrid({ products, onOpen }: { products: ShowcaseProduct[]; onOpen
 // Vitrine "em breve" com abas por categoria, sem botão de comprar.
 export function ShowcaseSection() {
   const [tab, setTab] = useState<string>("Anua");
+  const [groupFilter, setGroupFilter] = useState<string>("Todos");
   const [selected, setSelected] = useState<ShowcaseProduct | null>(null);
   const lastTrigger = useRef<string | null>(null);
   function openProduct(product: ShowcaseProduct) {
@@ -120,6 +123,14 @@ export function ShowcaseSection() {
     tab === "Cabelos"
       ? showcaseProducts.filter((p) => p.category === "cabelos")
       : showcaseProducts.filter((p) => p.brand === tab && !p.category);
+  const visibleGroups = catalogGroups.filter(
+    (group) =>
+      tabProducts.some((p) => productGroup(p) === group) &&
+      (groupFilter === "Todos" || groupFilter === group),
+  );
+  const filterGroups = catalogGroups.filter((group) =>
+    tabProducts.some((p) => productGroup(p) === group),
+  );
   const shampoo = showcaseProducts.find(
     (p) => p.id === "medicube-rosemary-pdrn-shampoo",
   );
@@ -147,7 +158,7 @@ export function ShowcaseSection() {
             role="tab"
             aria-selected={tab === brand}
             className={tab === brand ? "category-card active" : "category-card"}
-            onClick={() => setTab(brand)}
+            onClick={() => { setTab(brand); setGroupFilter("Todos"); }}
           >
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src={brandImages[brand]} alt="" />
@@ -245,7 +256,40 @@ export function ShowcaseSection() {
         </div>
       )}
 
-      <ProductGrid products={tabProducts} onOpen={openProduct} />
+      <div className="catalog-filter" role="tablist" aria-label="Catálogos dentro da marca">
+        {["Todos", ...filterGroups].map((group) => (
+          <button
+            key={group}
+            type="button"
+            role="tab"
+            aria-selected={groupFilter === group}
+            className={groupFilter === group ? "catalog-chip active" : "catalog-chip"}
+            onClick={() => setGroupFilter(group)}
+          >
+            {group}
+            <span>
+              {group === "Todos"
+                ? tabProducts.length
+                : tabProducts.filter((p) => productGroup(p) === group).length}
+            </span>
+          </button>
+        ))}
+      </div>
+
+      {visibleGroups.map((group) => (
+        <section className="catalog-group" key={group} aria-label={`Catálogo ${group}`}>
+          <div className="catalog-group-heading">
+            <h3>{group}</h3>
+            <span>
+              {tabProducts.filter((p) => productGroup(p) === group).length} produtos
+            </span>
+          </div>
+          <ProductGrid
+            products={tabProducts.filter((p) => productGroup(p) === group)}
+            onOpen={openProduct}
+          />
+        </section>
+      ))}
 
       {selected && (
         <ProductPresentation product={selected} onClose={closeProduct} />
